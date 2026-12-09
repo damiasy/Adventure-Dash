@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Peluang Party! — Balap Rintangan Peluang Kelas 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #1CB5E0;
+      --sky-bot: #000851;
+      --party-pink: #FF3E8A;
+      --party-yellow: #FFD60A;
+      --party-mint: #06D6A0;
+      --party-blue: #118AB2;
+      --party-purple: #7209B7;
+      --party-orange: #FF7B00;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #3b82f6 50%, #6366f1 100%);
+      color: #1e293b;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* 3D Arcade Bevel Buttons */
+    .btn-3d {
+      position: relative;
+      border-radius: 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+      cursor: pointer;
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-3d:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.05);
+    }
+    .btn-3d:active {
+      transform: translateY(4px) scale(0.98);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FFE033 0%, #FFB703 100%);
+      color: #4A2500;
+      box-shadow: 0 6px 0 #C97A00, 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-yellow:active { box-shadow: 0 2px 0 #C97A00; }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #FF5CA0 0%, #E01E6D 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #9B0D47, 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-pink:active { box-shadow: 0 2px 0 #9B0D47; }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #2CEAA3 0%, #05B384 100%);
+      color: #043927;
+      box-shadow: 0 6px 0 #037958, 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-mint:active { box-shadow: 0 2px 0 #037958; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #075985, 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-blue:active { box-shadow: 0 2px 0 #075985; }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #A855F7 0%, #7E22CE 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #581C87, 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+    .btn-purple:active { box-shadow: 0 2px 0 #581C87; }
+
+    /* Party Card Frame */
+    .party-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 12px 0 rgba(15, 23, 42, 0.18), 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Animated Polka Dots BG */
+    .bg-party-pattern {
+      background-color: #2563eb;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.16) 15%, transparent 16%),
+        radial-gradient(rgba(255, 214, 10, 0.18) 15%, transparent 16%);
+      background-size: 48px 48px;
+      background-position: 0 0, 24px 24px;
+      animation: moveBg 16s linear infinite;
+    }
+    @keyframes moveBg {
+      0% { background-position: 0 0, 24px 24px; }
+      100% { background-position: 48px 48px, 72px 72px; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Custom Scrollbar for Modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Touch Controls */
+    #touchControls {
+      pointer-events: none;
+    }
+    .touch-interactive {
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    /* Fraction helper styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.9em;
+      line-height: 1.05;
+      margin: 0 3px;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 3px;
+    }
+    .frac > span:last-child {
+      padding: 0 3px;
+    }
+
+    /* Toast Notification */
+    #toastBanner {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-party-pattern select-none">
+
+  <!-- GLOBAL AUDIO CONTROLS (Always Accessible Top-Right) -->
+  <div id="globalAudioBar" class="fixed top-2 right-2 sm:top-3 sm:right-3 z-50 flex items-center gap-1.5 sm:gap-2">
+    <button id="btnToggleBgm" onclick="AudioEngine.toggleBgm()" title="Musik Latar (BGM)"
+      class="btn-3d btn-blue px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm rounded-2xl">
+      <span id="iconBgm">🎵</span>
+      <span class="hidden md:inline" id="labelBgm">Musik ON</span>
+    </button>
+    <button id="btnToggleSfx" onclick="AudioEngine.toggleSfx()" title="Efek Suara (SFX)"
+      class="btn-3d btn-mint px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm rounded-2xl">
+      <span id="iconSfx">🔊</span>
+      <span class="hidden md:inline" id="labelSfx">SFX ON</span>
+    </button>
+  </div>
+
+  <!-- FLOATING TOAST FEEDBACK -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4">
+    <div id="toastContent" class="px-5 py-2.5 rounded-full font-display font-bold text-white shadow-xl border-2 border-white text-sm sm:text-base bg-indigo-600">
+      Pesan Notifikasi
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. TITLE & MAIN MENU SCREEN                               -->
+  <!-- ========================================================= -->
+  <section id="screenTitle" class="fixed inset-0 z-30 flex flex-col items-center justify-between p-3 sm:p-6 overflow-y-auto custom-scroll">
+    <!-- Top Badge -->
+    <div class="w-full max-w-4xl flex items-center justify-start pt-1">
+      <div class="bg-white/90 backdrop-blur px-3.5 py-1.5 rounded-full shadow-md border-2 border-yellow-300 flex items-center gap-2">
+        <span class="text-lg">🎓</span>
+        <span class="font-display font-bold text-xs sm:text-sm text-indigo-900">Matematika Wajib Kelas XII • Kurikulum SMA</span>
+      </div>
+    </div>
+
+    <!-- Hero Title & Character Showcase -->
+    <div class="my-auto flex flex-col items-center text-center max-w-3xl w-full py-2">
+      <div class="animate-float mb-2 sm:mb-4">
+        <div class="inline-block bg-gradient-to-r from-pink-500 via-amber-400 to-emerald-400 p-1.5 rounded-3xl shadow-2xl">
+          <div class="bg-indigo-950/90 px-6 py-3 sm:px-10 sm:py-5 rounded-[20px] border-2 border-white/30">
+            <div class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-amber-300 mb-1">
+              ★ PARTY OBSTACLE RACE ★
+            </div>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-400 drop-shadow-[0_4px_0_rgba(0,0,0,0.5)]">
+              PELUANG PARTY!
+            </h1>
+            <p class="text-sky-200 font-bold text-xs sm:text-base mt-1">
+              Lari, Lompat, & Taklukkan 5 Arena Peluang!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xl mt-2 sm:mt-4 px-2">
+        <button onclick="UI.openCharSelect()" class="btn-3d btn-yellow w-full sm:w-auto px-8 py-4 text-lg sm:text-2xl flex-1">
+          <span>🏁</span> MULAI BALAPAN
+        </button>
+        <button onclick="UI.openLevelSelect()" class="btn-3d btn-pink w-full sm:w-auto px-6 py-4 text-base sm:text-xl">
+          <span>🗺️</span> PILIH LEVEL
+        </button>
+      </div>
+
+      <!-- 4 MANDATORY LEARNING PILLARS NAVIGATION -->
+      <div class="w-full max-w-3xl mt-5 sm:mt-7">
+        <div class="text-white/90 font-display text-xs sm:text-sm uppercase tracking-wider mb-2 drop-shadow">
+          📚 Menu Pembelajaran Interaktif (4 Unsur Wajib)
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 px-1">
+          <button onclick="EduModal.open('tujuan')" class="btn-3d btn-blue py-3 px-3 text-xs sm:text-sm flex-col sm:flex-row">
+            <span class="text-xl">🎯</span>
+            <span>Tujuan Belajar</span>
+          </button>
+          <button onclick="EduModal.open('materi')" class="btn-3d btn-mint py-3 px-3 text-xs sm:text-sm flex-col sm:flex-row">
+            <span class="text-xl">📖</span>
+            <span>Materi Ajar</span>
+          </button>
+          <button onclick="EduModal.open('latihan')" class="btn-3d btn-purple py-3 px-3 text-xs sm:text-sm flex-col sm:flex-row">
+            <span class="text-xl">📝</span>
+            <span>Latihan Soal</span>
+          </button>
+          <button onclick="EduModal.open('refleksi')" class="btn-3d btn-pink py-3 px-3 text-xs sm:text-sm flex-col sm:flex-row">
+            <span class="text-xl">🪞</span>
+            <span>Refleksi Diri</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls Hint -->
+    <div class="text-center text-white/90 text-xs sm:text-sm font-semibold bg-black/25 px-4 py-1.5 rounded-full backdrop-blur-sm">
+      💻 Keyboard: <b>WASD / Panah</b> Gerak, <b>Spasi</b> Lompat &nbsp;|&nbsp; 📱 Layar Sentuh: <b>Joystick & Tombol Lompat</b>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. CHARACTER SELECT SCREEN (3 ANIMATED CHARACTERS)        -->
+  <!-- ========================================================= -->
+  <section id="screenCharSelect" class="fixed inset-0 z-30 hidden flex-col items-center justify-between p-3 sm:p-6 overflow-y-auto custom-scroll bg-indigo-950/75 backdrop-blur-md">
+    <div class="w-full max-w-4xl flex items-center justify-between pt-1 pr-24 sm:pr-36">
+      <button onclick="UI.showScreen('screenTitle')" class="btn-3d btn-blue px-4 py-2 text-xs sm:text-sm">
+        ⬅️ Kembali
+      </button>
+      <div class="text-white font-display font-bold text-base sm:text-xl drop-shadow">
+        Level Aktif: <span id="charScreenLevelBadge" class="text-amber-300">Level 1</span>
+      </div>
+    </div>
+
+    <div class="my-auto w-full max-w-4xl flex flex-col items-center py-3">
+      <h2 class="text-2xl sm:text-4xl font-display font-bold text-white text-center drop-shadow-[0_3px_0_rgba(0,0,0,0.4)] mb-1">
+        Pilih Jagoan Balapmu!
+      </h2>
+      <p class="text-sky-200 text-xs sm:text-sm font-bold text-center mb-4 sm:mb-6">
+        2 karakter lainnya akan ikut berlari sebagai pesaingmu di lintasan!
+      </p>
+
+      <!-- 3 Character Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 w-full px-2">
+        <!-- Character 1: Cewek (Rani) -->
+        <div id="cardChar_girl" onclick="UI.selectCharacter('girl')"
+          class="party-card p-3 sm:p-4 flex sm:flex-col items-center gap-3 sm:gap-2 cursor-pointer transition-all duration-200 hover:scale-[1.03] border-4 border-pink-400 ring-4 ring-yellow-300">
+          <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-b from-pink-100 to-rose-200 flex items-center justify-center shrink-0 overflow-hidden border-2 border-pink-300">
+            <canvas id="previewCanvas_girl" width="140" height="140" class="w-full h-full"></canvas>
+            <span class="selected-badge absolute top-1.5 right-1.5 bg-amber-400 text-amber-950 font-display text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow">DIPILIH</span>
+          </div>
+          <div class="text-left sm:text-center flex-1">
+            <div class="inline-block bg-pink-100 text-pink-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full mb-0.5">Sporty & Energik</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Rani</h3>
+            <p class="text-xs text-slate-600 font-semibold leading-snug">
+              Bersemangat tinggi dengan <i>headband</i> cerah & ekor kuda lincah!
+            </p>
+          </div>
+        </div>
+
+        <!-- Character 2: Cowok (Bima) -->
+        <div id="cardChar_boy" onclick="UI.selectCharacter('boy')"
+          class="party-card p-3 sm:p-4 flex sm:flex-col items-center gap-3 sm:gap-2 cursor-pointer transition-all duration-200 hover:scale-[1.03] opacity-90">
+          <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-b from-sky-100 to-blue-200 flex items-center justify-center shrink-0 overflow-hidden border-2 border-sky-300">
+            <canvas id="previewCanvas_boy" width="140" height="140" class="w-full h-full"></canvas>
+            <span class="selected-badge hidden absolute top-1.5 right-1.5 bg-amber-400 text-amber-950 font-display text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow">DIPILIH</span>
+          </div>
+          <div class="text-left sm:text-center flex-1">
+            <div class="inline-block bg-sky-100 text-sky-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full mb-0.5">Ceria & Stylish</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Bima</h3>
+            <p class="text-xs text-slate-600 font-semibold leading-snug">
+              Pelari gesit bertopi kasual terbalik & jaket biru cerah!
+            </p>
+          </div>
+        </div>
+
+        <!-- Character 3: Kucing (Mochi) -->
+        <div id="cardChar_cat" onclick="UI.selectCharacter('cat')"
+          class="party-card p-3 sm:p-4 flex sm:flex-col items-center gap-3 sm:gap-2 cursor-pointer transition-all duration-200 hover:scale-[1.03] opacity-90">
+          <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-b from-amber-100 to-orange-200 flex items-center justify-center shrink-0 overflow-hidden border-2 border-amber-300">
+            <canvas id="previewCanvas_cat" width="140" height="140" class="w-full h-full"></canvas>
+            <span class="selected-badge hidden absolute top-1.5 right-1.5 bg-amber-400 text-amber-950 font-display text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow">DIPILIH</span>
+          </div>
+          <div class="text-left sm:text-center flex-1">
+            <div class="inline-block bg-amber-100 text-amber-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full mb-0.5">Kucing Menggemaskan</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Mochi</h3>
+            <p class="text-xs text-slate-600 font-semibold leading-snug">
+              Kucing berkalung lonceng emas dengan telinga & ekor lincah!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="Game.startLevel(Game.selectedLevel)" class="btn-3d btn-yellow mt-5 sm:mt-7 px-10 py-4 text-lg sm:text-2xl">
+        <span>🚀</span> GAS KE ARENA!
+      </button>
+    </div>
+
+    <div class="h-2"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. LEVEL SELECT MODAL                                     -->
+  <!-- ========================================================= -->
+  <section id="screenLevelSelect" class="fixed inset-0 z-30 hidden flex-col items-center justify-center p-3 sm:p-6 bg-indigo-950/80 backdrop-blur-md">
+    <div class="party-card w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden modal-animate">
+      <div class="bg-gradient-to-r from-pink-500 to-amber-500 p-4 sm:p-5 flex items-center justify-between text-white">
+        <div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl">🗺️ Pilih Arena Balapan (5 Level)</h2>
+          <p class="text-xs sm:text-sm text-white/90 font-semibold">Setiap level menghadirkan topik Peluang & rintangan baru!</p>
+        </div>
+        <button onclick="UI.showScreen('screenTitle')" class="bg-white/25 hover:bg-white/40 text-white font-display font-bold w-10 h-10 rounded-full flex items-center justify-center text-lg">
+          ✕
+        </button>
+      </div>
+
+      <div id="levelListContainer" class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. ACTIVE GAMEPLAY VIEWPORT & HUD                         -->
+  <!-- ========================================================= -->
+  <section id="screenGame" class="fixed inset-0 z-20 hidden flex-col">
+    <!-- TOP HUD BAR -->
+    <header class="w-full px-2.5 pt-2 pb-1.5 sm:px-4 sm:pt-3 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none pr-24 sm:pr-44">
+      <!-- Left: Menu & Level Info -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <button onclick="Game.pauseToMenu()" class="btn-3d btn-pink px-3 py-1.5 text-xs sm:text-sm rounded-xl">
+          🏠 <span class="hidden sm:inline">Menu</span>
+        </button>
+        <div class="bg-white/95 backdrop-blur px-3 py-1.5 rounded-2xl shadow-md border-2 border-indigo-200 flex items-center gap-2">
+          <span id="hudLevelBadge" class="bg-indigo-600 text-white font-display font-bold text-xs px-2 py-0.5 rounded-lg">LV 1</span>
+          <span id="hudLevelTitle" class="font-display font-bold text-xs sm:text-sm text-slate-800 truncate max-w-[110px] sm:max-w-[190px]">Taman Pelangi</span>
+        </div>
+      </div>
+
+      <!-- Center/Right: Score, Rank & Edu Quick Access -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <div class="bg-amber-400 text-amber-950 px-3 py-1.5 rounded-2xl shadow-md border-2 border-white font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+          <span>⭐</span>
+          <span id="hudScore">0</span>
+        </div>
+        <div class="bg-white/95 text-indigo-900 px-3 py-1.5 rounded-2xl shadow-md border-2 border-indigo-200 font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+          <span>🏆</span>
+          <span id="hudRank">Posisi 1/3</span>
+        </div>
+        <button onclick="EduModal.open('materi', true)" title="Buka Materi Bantuan" class="btn-3d btn-mint px-2.5 py-1.5 text-xs sm:text-sm rounded-xl">
+          📖 <span class="hidden md:inline">Materi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR TRACK -->
+    <div class="w-full px-3 sm:px-6 z-20 pointer-events-none">
+      <div class="max-w-xl mx-auto bg-black/35 backdrop-blur-sm p-1.5 rounded-full border border-white/30">
+        <div class="relative w-full h-3 bg-slate-800/80 rounded-full overflow-visible">
+          <div id="hudProgressFill" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-pink-500 rounded-full transition-all duration-100" style="width: 0%"></div>
+          <!-- Checkpoint dots injected by JS -->
+          <div id="hudCheckpointMarkers" class="absolute inset-0"></div>
+          <!-- Player Marker -->
+          <div id="hudPlayerDot" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-yellow-300 border-2 border-indigo-950 shadow flex items-center justify-center text-[10px] font-bold" style="left: 0%">
+            🏃
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GAME CANVAS CONTAINER -->
+    <div id="canvasContainer" class="relative flex-1 w-full h-full overflow-hidden">
+      <canvas id="gameCanvas" class="block w-full h-full"></canvas>
+
+      <!-- RESPONSIVE ON-SCREEN TOUCH CONTROLS (Joystick + Jump Button) -->
+      <div id="touchControls" class="fixed inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between z-20">
+        <!-- Left Virtual Joystick -->
+        <div id="joystickZone" class="touch-interactive relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center shadow-lg">
+          <div id="joystickKnob" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/85 border-4 border-indigo-500 shadow-md transition-transform duration-75"></div>
+        </div>
+
+        <!-- Right Jump Action Button -->
+        <button id="btnTouchJump" class="touch-interactive w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 border-4 border-white shadow-[0_6px_0_#9a3412,0_12px_24px_rgba(0,0,0,0.35)] active:translate-y-1.5 flex flex-col items-center justify-center text-amber-950 font-display font-bold">
+          <span class="text-2xl sm:text-3xl leading-none">⬆️</span>
+          <span class="text-xs sm:text-sm mt-0.5">LOMPAT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. CHECKPOINT QUIZ MODAL (5 OPTIONS A-E)                  -->
+  <!-- ========================================================= -->
+  <div id="modalQuiz" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="party-card w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden modal-animate">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 px-4 py-3 sm:px-6 sm:py-4 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl">🚧</span>
+          <div>
+            <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300" id="quizGateLabel">
+              GERBANG CHECKPOINT 1/3 • LEVEL 1
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-xl leading-tight" id="quizTopicLabel">
+              Peluang Kejadian Sederhana
+            </h3>
+          </div>
+        </div>
+        <div class="bg-white/20 px-3 py-1 rounded-full font-display font-bold text-xs sm:text-sm">
+          +250 Poin
+        </div>
+      </div>
+
+      <!-- Scrollable Question & 5 Options Body -->
+      <div class="p-3.5 sm:p-5 overflow-y-auto custom-scroll space-y-3 flex-1">
+        <!-- Question Text -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 sm:p-4 text-slate-800 font-bold text-sm sm:text-base leading-relaxed" id="quizQuestionText">
+          Memuat pertanyaan...
+        </div>
+
+        <!-- 5 Options A, B, C, D, E -->
+        <div id="quizOptionsContainer" class="space-y-2">
+          <!-- Buttons injected dynamically -->
+        </div>
+
+        <!-- Step-by-Step Feedback Box (Shown after answering) -->
+        <div id="quizFeedbackBox" class="hidden rounded-2xl p-3.5 sm:p-4 border-2 text-sm leading-relaxed">
+          <div id="quizFeedbackTitle" class="font-display font-bold text-base sm:text-lg mb-1"></div>
+          <div id="quizFeedbackExplanation" class="text-slate-700 font-semibold space-y-1"></div>
+        </div>
+      </div>
+
+      <!-- Footer Action -->
+      <div id="quizFooter" class="hidden px-4 py-3 bg-slate-100 border-t border-slate-200 flex justify-end shrink-0">
+        <button id="btnQuizContinue" onclick="Game.resumeAfterQuiz()" class="btn-3d btn-yellow px-6 py-2.5 text-sm sm:text-base">
+          Lanjut Berlari! 🏃💨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 6. LEVEL COMPLETE & VICTORY MODAL                         -->
+  <!-- ========================================================= -->
+  <div id="modalLevelClear" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md">
+    <div class="party-card w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden modal-animate text-center">
+      <div class="bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 p-5 text-white">
+        <div class="text-4xl sm:text-5xl mb-1">🏆🎉</div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl drop-shadow" id="clearTitle">GARIS FINIS TERCAPAI!</h2>
+        <p class="text-xs sm:text-sm font-bold text-white/95 mt-0.5" id="clearSubtitle">Level 1: Taman Pelangi Selesai!</p>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-4">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-amber-700 uppercase">Peringkat</div>
+            <div class="font-display font-bold text-xl sm:text-2xl text-amber-900" id="clearRank">Juara 1</div>
+          </div>
+          <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-indigo-700 uppercase">Total Skor</div>
+            <div class="font-display font-bold text-xl sm:text-2xl text-indigo-900" id="clearScore">1250</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-2.5">
+            <div class="text-[11px] font-bold text-emerald-700 uppercase">Akurasi Kuis</div>
+            <div class="font-display font-bold text-xl sm:text-2xl text-emerald-900" id="clearAccuracy">100%</div>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 text-xs sm:text-sm text-sky-900 font-semibold">
+          💡 Hebat! Kamu sudah menyelesaikan tantangan lintasan dan soal peluang di arena ini.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
+          <button id="btnNextLevel" onclick="Game.nextLevel()" class="btn-3d btn-yellow px-5 py-3 text-sm sm:text-base flex-1">
+            Level Berikutnya ➡️
+          </button>
+          <button onclick="EduModal.open('refleksi')" class="btn-3d btn-pink px-5 py-3 text-sm sm:text-base">
+            🪞 Isi Refleksi
+          </button>
+        </div>
+        <button onclick="UI.backToTitleFromClear()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+          Kembali ke Menu Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7. EDUCATIONAL HUB MODAL (4 MANDATORY PILLARS)            -->
+  <!-- ========================================================= -->
+  <div id="modalEdu" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/80 backdrop-blur-md">
+    <div class="party-card w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden modal-animate">
+      <!-- Top Header & Navigation Tabs -->
+      <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 p-3 sm:p-4 text-white shrink-0">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎓</span>
+            <div>
+              <h2 class="font-display font-bold text-lg sm:text-2xl leading-none">Pusat Belajar Peluang</h2>
+              <span class="text-[11px] sm:text-xs text-sky-200 font-semibold">Matematika Wajib Kelas XII SMA</span>
+            </div>
+          </div>
+          <button onclick="EduModal.close()" class="bg-white/20 hover:bg-white/35 text-white font-display font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1">
+            <span>✕</span> Tutup
+          </button>
+        </div>
+
+        <!-- 4 Pillar Tabs -->
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+          <button id="tabEdu_tujuan" onclick="EduModal.switchTab('tujuan')"
+            class="edu-tab py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white text-indigo-900 shadow transition">
+            🎯 <span class="hidden sm:inline">Tujuan</span><span class="sm:hidden">Tujuan</span>
+          </button>
+          <button id="tabEdu_materi" onclick="EduModal.switchTab('materi')"
+            class="edu-tab py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white/15 text-white hover:bg-white/25 transition">
+            📖 <span class="hidden sm:inline">Materi Ajar</span><span class="sm:hidden">Materi</span>
+          </button>
+          <button id="tabEdu_latihan" onclick="EduModal.switchTab('latihan')"
+            class="edu-tab py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white/15 text-white hover:bg-white/25 transition">
+            📝 <span class="hidden sm:inline">Latihan Soal</span><span class="sm:hidden">Latihan</span>
+          </button>
+          <button id="tabEdu_refleksi" onclick="EduModal.switchTab('refleksi')"
+            class="edu-tab py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white/15 text-white hover:bg-white/25 transition">
+            🪞 <span class="hidden sm:inline">Refleksi</span><span class="sm:hidden">Refleksi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Container -->
+      <div id="eduBodyContent" class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-6 bg-slate-50">
+        <!-- Rendered by EduModal JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: AUDIO, DATA, EDU MODULE, & 2.5D GAME ENGINE   -->
+  <!-- ========================================================= -->
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API SYNTHESIZER (BGM & SFX WITHOUT EXTERNAL FILES)
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      bgmEnabled: true,
+      sfxEnabled: true,
+      bgmTimer: null,
+      stepIndex: 0,
+      currentLevelTheme: 1,
+      isPlayingBgm: false,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggleBgm() {
+        this.init();
+        this.bgmEnabled = !this.bgmEnabled;
+        document.getElementById('iconBgm').textContent = this.bgmEnabled ? '🎵' : '🔇';
+        const lbl = document.getElementById('labelBgm');
+        if (lbl) lbl.textContent = this.bgmEnabled ? 'Musik ON' : 'Musik OFF';
+
+        if (this.bgmEnabled) {
+          this.startBgm(this.currentLevelTheme);
+          UI.showToast('🎵 Musik Latar Aktif');
+        } else {
+          this.stopBgm();
+          UI.showToast('🔇 Musik Latar Dimatikan');
+        }
+      },
+
+      toggleSfx() {
+        this.init();
+        this.sfxEnabled = !this.sfxEnabled;
+        document.getElementById('iconSfx').textContent = this.sfxEnabled ? '🔊' : '🔈';
+        const lbl = document.getElementById('labelSfx');
+        if (lbl) lbl.textContent = this.sfxEnabled ? 'SFX ON' : 'SFX OFF';
+        if (this.sfxEnabled) {
+          this.playClick();
+          UI.showToast('🔊 Efek Suara Aktif');
+        } else {
+          UI.showToast('🔈 Efek Suara Dimatikan');
+        }
+      },
+
+      playTone(freq, type = 'sine', duration = 0.15, gainVal = 0.15, delay = 0, slideTo = null) {
+        if (!this.sfxEnabled) return;
+        this.init();
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      },
+
+      playClick() {
+        this.playTone(620, 'triangle', 0.08, 0.16, 0, 820);
+      },
+
+      playSelectChar() {
+        this.playTone(523.25, 'sine', 0.1, 0.16, 0);
+        this.playTone(659.25, 'sine', 0.1, 0.16, 0.07);
+        this.playTone(783.99, 'triangle', 0.18, 0.18, 0.14);
+      },
+
+      playJump() {
+        this.playTone(260, 'sine', 0.22, 0.18, 0, 580);
+      },
+
+      playLand() {
+        this.playTone(150, 'triangle', 0.09, 0.12, 0, 85);
+      },
+
+      playBounce() {
+        this.playTone(190, 'sawtooth', 0.22, 0.14, 0, 95);
+        this.playTone(280, 'sine', 0.15, 0.12, 0.06, 140);
+      },
+
+      playBoost() {
+        this.playTone(440, 'triangle', 0.12, 0.16, 0, 880);
+        this.playTone(587.33, 'triangle', 0.16, 0.16, 0.08, 1174);
+      },
+
+      playCheckpoint() {
+        this.playTone(523.25, 'triangle', 0.12, 0.16, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.16, 0.09);
+        this.playTone(1046.5, 'sine', 0.25, 0.18, 0.18);
+      },
+
+      playCorrect() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'triangle', 0.18, 0.18, idx * 0.08);
+        });
+      },
+
+      playWrong() {
+        this.playTone(310, 'sawtooth', 0.18, 0.14, 0, 240);
+        this.playTone(230, 'sawtooth', 0.28, 0.14, 0.16, 160);
+      },
+
+      playFinish() {
+        const fanfare = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 1046.5];
+        const times = [0, 0.12, 0.24, 0.36, 0.52, 0.72, 0.9];
+        fanfare.forEach((freq, i) => {
+          this.playTone(freq, 'triangle', 0.25, 0.2, times[i]);
+        });
+      },
+
+      // Upbeat Chiptune / Party Loop per Level
+      startBgm(levelNum = 1) {
+        this.currentLevelTheme = levelNum;
+        if (!this.bgmEnabled) return;
+        this.init();
+        this.stopBgm();
+        this.isPlayingBgm = true;
+        this.stepIndex = 0;
+
+        // Different cheerful party scales & tempos per level
+        const themes = {
+          1: { tempo: 195, melody: [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 659, 587, 523, 0] },
+          2: { tempo: 185, melody: [587, 740, 880, 740, 987, 880, 740, 659, 587, 659, 740, 880, 987, 880, 740, 0] },
+          3: { tempo: 175, melody: [659, 784, 987, 784, 1046, 987, 784, 659, 587, 784, 880, 987, 880, 784, 659, 0] },
+          4: { tempo: 168, melody: [523, 784, 659, 880, 784, 1046, 880, 784, 698, 880, 784, 659, 587, 784, 523, 0] },
+          5: { tempo: 158, melody: [659, 880, 987, 1174, 987, 880, 987, 1046, 880, 784, 880, 987, 1174, 1046, 880, 0] }
+        };
+
+        const active = themes[levelNum] || themes[1];
+
+        const tick = () => {
+          if (!this.bgmEnabled || !this.isPlayingBgm) return;
+          const note = active.melody[this.stepIndex % active.melody.length];
+          const bass = active.melody[(this.stepIndex % 4) * 2] / 2;
+
+          if (note > 0 && this.ctx) {
+            const now = this.ctx.currentTime;
+            // Lead synth
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(note, now);
+            g.gain.setValueAtTime(0.045, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+
+            // Soft bouncy bass on even beats
+            if (this.stepIndex % 2 === 0 && bass > 80) {
+              const bOsc = this.ctx.createOscillator();
+              const bGain = this.ctx.createGain();
+              bOsc.type = 'sine';
+              bOsc.frequency.setValueAtTime(bass, now);
+              bGain.gain.setValueAtTime(0.055, now);
+              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+              bOsc.connect(bGain);
+              bGain.connect(this.ctx.destination);
+              bOsc.start(now);
+              bOsc.stop(now + 0.17);
+            }
+          }
+          this.stepIndex++;
+          this.bgmTimer = setTimeout(tick, active.tempo);
+        };
+
+        tick();
+      },
+
+      stopBgm() {
+        this.isPlayingBgm = false;
+        if (this.bgmTimer) {
+          clearTimeout(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+    };
+
+    /* =========================================================================
+       2. CURRICULUM DATA: 5 LEVELS, MATERI AJAR, & 20-QUESTION BANK (A-E)
+       ========================================================================= */
+    const LEVELS_DATA = [
+      {
+        id: 1,
+        name: "Taman Pelangi",
+        topic: "Ruang Sampel & Peluang Kejadian Sederhana",
+        formula: "P(A) = n(A) / n(S)",
+        desc: "Lintasan cerah dengan rintangan bola pantul & ubin bergerak. Pelajari dasar ruang sampel dan peluang sederhana!",
+        trackMain: "#38bdf8",
+        trackAlt: "#7dd3fc",
+        borderCol: "#fbbf24",
+        bgTop: "#0284c7",
+        bgBot: "#38bdf8",
+        length: 3400,
+        gates: [1050, 2150, 3050]
+      },
+      {
+        id: 2,
+        name: "Pulau Harapan",
+        topic: "Peluang Komplemen & Frekuensi Harapan",
+        formula: "P(A') = 1 - P(A)  |  Fh = n × P(A)",
+        desc: "Melintasi jembatan tropis dengan balok berputar! Kuasai peluang komplemen dan frekuensi harapan.",
+        trackMain: "#10b981",
+        trackAlt: "#6ee7b7",
+        borderCol: "#f43f5e",
+        bgTop: "#047857",
+        bgBot: "#34d399",
+        length: 3700,
+        gates: [1100, 2300, 3350]
+      },
+      {
+        id: 3,
+        name: "Jembatan Majemuk",
+        topic: "Kejadian Saling Lepas & Tidak Saling Lepas",
+        formula: "P(A ∪ B) = P(A) + P(B) - P(A ∩ B)",
+        desc: "Tantangan palang putar ganda! Bedakan kejadian yang memiliki irisan dan yang saling lepas.",
+        trackMain: "#f59e0b",
+        trackAlt: "#fcd34d",
+        borderCol: "#8b5cf6",
+        bgTop: "#b45309",
+        bgBot: "#fbbf24",
+        length: 4000,
+        gates: [1200, 2500, 3650]
+      },
+      {
+        id: 4,
+        name: "Menara Bebas",
+        topic: "Peluang Kejadian Saling Bebas",
+        formula: "P(A ∩ B) = P(A) × P(B)",
+        desc: "Lintasan cepat dengan banyak boost pad & bumper lincah! Hitung peluang dua kejadian saling bebas.",
+        trackMain: "#8b5cf6",
+        trackAlt: "#c4b5fd",
+        borderCol: "#2dd4bf",
+        bgTop: "#5b21b6",
+        bgBot: "#a78bfa",
+        length: 4300,
+        gates: [1300, 2700, 3950]
+      },
+      {
+        id: 5,
+        name: "Puncak Juara HOTS",
+        topic: "Peluang Kejadian Bersyarat & HOTS Campuran",
+        formula: "P(A|B) = P(A ∩ B) / P(B)",
+        desc: "Arena final penuh rintangan kombinasi! Uji kemampuan analisis peluang bersyarat & soal kontekstual SMA.",
+        trackMain: "#ec4899",
+        trackAlt: "#f9a8d4",
+        borderCol: "#facc15",
+        bgTop: "#9d174d",
+        bgBot: "#f472b6",
+        length: 4600,
+        gates: [1400, 2900, 4250]
+      }
+    ];
+
+    const MATERI_TOPICS = [
+      {
+        id: "m1",
+        badge: "Level 1",
+        title: "1. Ruang Sampel & Peluang Sederhana",
+        color: "bg-sky-100 text-sky-800 border-sky-300",
+        concept: "Ruang sampel (S) adalah himpunan semua hasil yang mungkin terjadi dari suatu percobaan acak, sedangkan titik sampel adalah anggota-anggota dari ruang sampel.",
+        formulas: [
+          "n(S) pada 2 dadu = 6 × 6 = 36",
+          "n(S) pada 3 koin = 2³ = 8",
+          "P(A) = n(A) / n(S), dengan 0 ≤ P(A) ≤ 1"
+        ],
+        exampleQ: "Dua buah dadu dilambungkan bersamaan satu kali. Tentukan peluang munculnya mata dadu berjumlah 8!",
+        exampleSol: "n(S) = 36. Pasangan mata dadu berjumlah 8: {(2,6), (3,5), (4,4), (5,3), (6,2)} sehingga n(A) = 5. Jadi, P(A) = 5/36."
+      },
+      {
+        id: "m2",
+        badge: "Level 2",
+        title: "2. Peluang Komplemen & Frekuensi Harapan",
+        color: "bg-emerald-100 text-emerald-800 border-emerald-300",
+        concept: "Komplemen kejadian A (ditulis A' atau Aᶜ) adalah kejadian bukan A. Frekuensi harapan (Fh) adalah banyaknya kemunculan yang diharapkan dari suatu kejadian dalam n kali percobaan.",
+        formulas: [
+          "P(A') = 1 - P(A)",
+          "Frekuensi Harapan: Fh(A) = n × P(A)"
+        ],
+        exampleQ: "Peluang seorang siswa lulus ujian adalah 0,85. Jika ada 200 siswa mengikuti ujian, berapa frekuensi harapan siswa yang TIDAK lulus?",
+        exampleSol: "P(Tidak Lulus) = 1 - 0,85 = 0,15. Maka Fh = 200 × 0,15 = 30 siswa."
+      },
+      {
+        id: "m3",
+        badge: "Level 3",
+        title: "3. Kejadian Saling Lepas & Tidak Saling Lepas",
+        color: "bg-amber-100 text-amber-800 border-amber-300",
+        concept: "Dua kejadian A dan B disebut saling lepas jika tidak dapat terjadi bersamaan (A ∩ B = ∅). Jika keduanya memiliki irisan, disebut tidak saling lepas.",
+        formulas: [
+          "Saling Lepas: P(A ∪ B) = P(A) + P(B)",
+          "Tidak Saling Lepas: P(A ∪ B) = P(A) + P(B) - P(A ∩ B)"
+        ],
+        exampleQ: "Dari satu set kartu bridge (52 kartu), diambil 1 kartu acak. Peluang terambil kartu As atau kartu Hati adalah...",
+        exampleSol: "n(As) = 4, n(Hati) = 13, irisan As Hati = 1. P(As ∪ Hati) = 4/52 + 13/52 - 1/52 = 16/52 = 4/13."
+      },
+      {
+        id: "m4",
+        badge: "Level 4",
+        title: "4. Peluang Kejadian Saling Bebas",
+        color: "bg-purple-100 text-purple-800 border-purple-300",
+        concept: "Kejadian A dan B dikatakan saling bebas apabila munculnya kejadian A tidak memengaruhi peluang munculnya kejadian B (misalnya pengambilan bola dengan pengembalian).",
+        formulas: [
+          "P(A ∩ B) = P(A) × P(B)"
+        ],
+        exampleQ: "Sebuah dadu dan sekeping uang logam dilambungkan bersamaan. Peluang muncul mata dadu prima dan gambar pada koin adalah...",
+        exampleSol: "P(Prima) = 3/6 = 1/2 (yaitu 2,3,5). P(Gambar) = 1/2. Karena saling bebas: P(A ∩ B) = 1/2 × 1/2 = 1/4."
+      },
+      {
+        id: "m5",
+        badge: "Level 5",
+        title: "5. Peluang Kejadian Bersyarat",
+        color: "bg-pink-100 text-pink-800 border-pink-300",
+        concept: "Peluang kejadian A dengan syarat kejadian B telah terjadi lebih dahulu (pengambilan tanpa pengembalian atau informasi syarat tertentu).",
+        formulas: [
+          "P(A | B) = P(A ∩ B) / P(B), dengan P(B) > 0",
+          "P(A ∩ B) = P(B) × P(A | B)"
+        ],
+        exampleQ: "Kotak berisi 4 bola merah dan 6 bola biru. Diambil 2 bola satu per satu tanpa pengembalian. Peluang keduanya merah adalah...",
+        exampleSol: "Pengambilan ke-1 merah: 4/10. Tersisa 3 merah dari 9 bola: 3/9. P = (4/10) × (3/9) = 12/90 = 2/15."
+      }
+    ];
+
+    // 20 High-School Standard Multiple Choice Questions (5 Options: A, B, C, D, E)
+    const QUESTION_BANK = [
+      // LEVEL 1: Ruang Sampel & Peluang Sederhana (4 questions)
+      {
+        id: 101,
+        level: 1,
+        topic: "Ruang Sampel & Peluang Sederhana",
+        q: "Tiga buah uang logam homogen dilambungkan secara bersamaan sebanyak satu kali. Peluang munculnya tepat dua sisi angka adalah...",
+        options: ["1/8", "2/8", "3/8", "4/8", "5/8"],
+        ans: 2,
+        explanation: "Ruang sampel 3 koin: n(S) = 2³ = 8 yaitu {AAA, AAG, AGA, GAA, AGG, GAG, GGA, GGG}. Kejadian tepat 2 angka: {AAG, AGA, GAA} → n(A) = 3. Jadi P(A) = 3/8."
+      },
+      {
+        id: 102,
+        level: 1,
+        topic: "Ruang Sampel & Peluang Sederhana",
+        q: "Dua buah dadu bersisi enam dilambungkan bersamaan satu kali. Peluang munculnya kedua mata dadu berjumlah 9 atau 10 adalah...",
+        options: ["5/36", "7/36", "8/36", "9/36", "11/36"],
+        ans: 1,
+        explanation: "n(S) = 36. Jumlah 9: {(3,6),(4,5),(5,4),(6,3)} ada 4. Jumlah 10: {(4,6),(5,5),(6,4)} ada 3. Total n(A) = 4 + 3 = 7. Jadi P(A) = 7/36."
+      },
+      {
+        id: 103,
+        level: 1,
+        topic: "Ruang Sampel & Peluang Sederhana",
+        q: "Sebuah kantong berisi 5 kelereng merah, 4 kelereng biru, dan 3 kelereng hijau. Jika diambil sebuah kelereng secara acak, peluang terambilnya kelereng berwarna biru adalah...",
+        options: ["1/4", "1/3", "5/12", "1/2", "2/3"],
+        ans: 1,
+        explanation: "Total kelereng n(S) = 5 + 4 + 3 = 12. Banyak kelereng biru n(Biru) = 4. Maka P(Biru) = 4/12 = 1/3."
+      },
+      {
+        id: 104,
+        level: 1,
+        topic: "Ruang Sampel & Peluang Sederhana",
+        q: "Dari angka-angka 1, 2, 3, 4, 5 akan disusun bilangan ratusan ganjil dengan angka-angka yang berbeda. Peluang terbentuknya bilangan ratusan ganjil tersebut adalah...",
+        options: ["1/5", "2/5", "3/5", "2/3", "3/4"],
+        ans: 2,
+        explanation: "Angka ganjil ada 3 pilihan satuan (1, 3, 5) dari 5 angka tersedia. Karena peluang digit satuan menentukan ganjil/genap secara simetris, P(Ganjil) = 3/5."
+      },
+
+      // LEVEL 2: Peluang Komplemen & Frekuensi Harapan (4 questions)
+      {
+        id: 201,
+        level: 2,
+        topic: "Peluang Komplemen",
+        q: "Peluang tim basket SMA Garuda memenangkan pertandingan final adalah 0,72. Peluang tim tersebut TIDAK memenangkan pertandingan adalah...",
+        options: ["0,18", "0,22", "0,28", "0,32", "0,38"],
+        ans: 2,
+        explanation: "Gunakan rumus peluang komplemen: P(A') = 1 - P(A) = 1 - 0,72 = 0,28."
+      },
+      {
+        id: 202,
+        level: 2,
+        topic: "Frekuensi Harapan",
+        q: "Sebuah dadu dilambungkan sebanyak 180 kali. Frekuensi harapan munculnya mata dadu faktor dari 6 adalah...",
+        options: ["60 kali", "90 kali", "100 kali", "120 kali", "150 kali"],
+        ans: 3,
+        explanation: "Faktor dari 6 pada dadu adalah {1, 2, 3, 6}, sehingga n(A) = 4 dan P(A) = 4/6 = 2/3. Frekuensi harapan Fh = 180 × (2/3) = 120 kali."
+      },
+      {
+        id: 203,
+        level: 2,
+        topic: "Komplemen & Frekuensi Harapan",
+        q: "Dalam sebuah kotak terdapat 10 bola lampu, 2 di antaranya rusak. Jika diambil 1 lampu acak dan dikembalikan sebanyak 50 kali percobaan, frekuensi harapan terambil lampu yang BAIK adalah...",
+        options: ["10 kali", "20 kali", "30 kali", "40 kali", "45 kali"],
+        ans: 3,
+        explanation: "P(Rusak) = 2/10 = 0,2. Maka P(Baik) = 1 - 0,2 = 0,8. Frekuensi harapan Fh = 50 × 0,8 = 40 kali."
+      },
+      {
+        id: 204,
+        level: 2,
+        topic: "Peluang Komplemen",
+        q: "Empat keping uang logam dilambungkan bersamaan. Peluang munculnya PALING SEDIKIT satu sisi gambar adalah...",
+        options: ["1/16", "4/16", "12/16", "14/16", "15/16"],
+        ans: 4,
+        explanation: "Komplemen dari 'paling sedikit 1 gambar' adalah 'semua angka' {AAAA} yang peluangnya 1/16. Jadi P = 1 - 1/16 = 15/16."
+      },
+
+      // LEVEL 3: Kejadian Saling Lepas & Tidak Saling Lepas (4 questions)
+      {
+        id: 301,
+        level: 3,
+        topic: "Kejadian Saling Lepas",
+        q: "Sebuah dadu bersisi enam dilambungkan satu kali. Peluang muncul mata dadu kurang dari 3 atau lebih dari 4 adalah...",
+        options: ["1/6", "1/3", "1/2", "2/3", "5/6"],
+        ans: 3,
+        explanation: "A = {1, 2} → P(A) = 2/6. B = {5, 6} → P(B) = 2/6. Karena saling lepas (tidak ada irisan), P(A ∪ B) = 2/6 + 2/6 = 4/6 = 2/3."
+      },
+      {
+        id: 302,
+        level: 3,
+        topic: "Kejadian Tidak Saling Lepas",
+        q: "Dari satu set kartu bridge (52 kartu) diambil 1 kartu secara acak. Peluang terambilnya kartu King atau kartu Sekop adalah...",
+        options: ["15/52", "16/52", "17/52", "18/52", "20/52"],
+        ans: 1,
+        explanation: "n(King) = 4, n(Sekop) = 13, dan irisan King Sekop = 1. P(King ∪ Sekop) = 4/52 + 13/52 - 1/52 = 16/52."
+      },
+      {
+        id: 303,
+        level: 3,
+        topic: "Kejadian Tidak Saling Lepas",
+        q: "Dari 40 siswa kelas XII IPA, 24 siswa menyukai Matematika, 18 siswa menyukai Fisika, dan 10 siswa menyukai keduanya. Jika dipilih 1 siswa secara acak, peluang terpilih siswa yang menyukai Matematika atau Fisika adalah...",
+        options: ["16/40", "22/40", "32/40", "34/40", "38/40"],
+        ans: 2,
+        explanation: "P(M ∪ F) = P(M) + P(F) - P(M ∩ F) = 24/40 + 18/40 - 10/40 = 32/40."
+      },
+      {
+        id: 304,
+        level: 3,
+        topic: "Kejadian Tidak Saling Lepas",
+        q: "Dipilih sebuah bilangan bulat acak dari 1 sampai 20. Peluang terpilihnya bilangan kelipatan 3 atau kelipatan 5 adalah...",
+        options: ["7/20", "8/20", "9/20", "10/20", "11/20"],
+        ans: 2,
+        explanation: "Kelipatan 3: {3,6,9,12,15,18} (6 angka). Kelipatan 5: {5,10,15,20} (4 angka). Irisan kelipatan 15: {15} (1 angka). P = (6 + 4 - 1)/20 = 9/20."
+      },
+
+      // LEVEL 4: Kejadian Saling Bebas (4 questions)
+      {
+        id: 401,
+        level: 4,
+        topic: "Kejadian Saling Bebas",
+        q: "Sebuah dadu dan sekeping koin dilambungkan bersamaan satu kali. Peluang muncul mata dadu genap dan sisi angka pada koin adalah...",
+        options: ["1/8", "1/6", "1/4", "1/3", "1/2"],
+        ans: 2,
+        explanation: "P(Genap) = 3/6 = 1/2 dan P(Angka) = 1/2. Karena kedua kejadian saling bebas, P(Genap ∩ Angka) = 1/2 × 1/2 = 1/4."
+      },
+      {
+        id: 402,
+        level: 4,
+        topic: "Kejadian Saling Bebas",
+        q: "Kotak A berisi 3 bola merah dan 2 bola putih. Kotak B berisi 2 bola merah dan 4 bola biru. Dari masing-masing kotak diambil 1 bola acak. Peluang terambil bola merah dari kotak A dan bola biru dari kotak B adalah...",
+        options: ["1/5", "2/5", "3/10", "8/15", "3/5"],
+        ans: 1,
+        explanation: "P(Merah A) = 3/5 dan P(Biru B) = 4/6 = 2/3. Karena saling bebas, P = (3/5) × (2/3) = 6/15 = 2/5."
+      },
+      {
+        id: 403,
+        level: 4,
+        topic: "Kejadian Saling Bebas",
+        q: "Peluang Andi lulus tes masuk perguruan tinggi adalah 0,8 dan peluang Budi lulus adalah 0,7. Peluang Andi lulus tetapi Budi tidak lulus adalah...",
+        options: ["0,14", "0,24", "0,30", "0,56", "0,64"],
+        ans: 1,
+        explanation: "P(Andi lulus) = 0,8. P(Budi tidak lulus) = 1 - 0,7 = 0,3. Karena saling bebas: P = 0,8 × 0,3 = 0,24."
+      },
+      {
+        id: 404,
+        level: 4,
+        topic: "Kejadian Saling Bebas",
+        q: "Dari satu set kartu bridge diambil 1 kartu secara acak lalu DIKEMBALIKAN lagi, kemudian diambil 1 kartu lagi. Peluang terambilnya kartu As pada pengambilan pertama dan kartu Queen pada pengambilan kedua adalah...",
+        options: ["1/13", "2/13", "1/52", "1/169", "2/169"],
+        ans: 3,
+        explanation: "Karena kartu dikembalikan, kedua pengambilan saling bebas. P(As) = 4/52 = 1/13 dan P(Queen) = 4/52 = 1/13. Maka P = 1/13 × 1/13 = 1/169."
+      },
+
+      // LEVEL 5: Kejadian Bersyarat & HOTS Campuran (4 questions)
+      {
+        id: 501,
+        level: 5,
+        topic: "Kejadian Bersyarat",
+        q: "Sebuah kotak berisi 5 bola merah dan 3 bola kuning. Diambil 2 bola satu per satu TANPA pengembalian. Peluang terambil keduanya bola merah adalah...",
+        options: ["5/14", "5/16", "15/56", "25/64", "3/8"],
+        ans: 0,
+        explanation: "Pengambilan ke-1 merah: 5/8. Tersisa 4 merah dari 7 bola, maka pengambilan ke-2 merah: 4/7. Jadi P = (5/8) × (4/7) = 20/56 = 5/14."
+      },
+      {
+        id: 502,
+        level: 5,
+        topic: "Kejadian Bersyarat",
+        q: "Dua buah dadu dilambungkan bersamaan. Jika diketahui jumlah kedua mata dadu adalah 8, peluang munculnya mata dadu pertama bernilai 5 adalah...",
+        options: ["1/36", "1/6", "1/5", "2/5", "5/36"],
+        ans: 2,
+        explanation: "Syarat B (jumlah 8) memiliki 5 anggota: {(2,6), (3,5), (4,4), (5,3), (6,2)}. Yang dadu pertamanya 5 hanya {(5,3)} sebanyak 1. Jadi P(A|B) = 1/5."
+      },
+      {
+        id: 503,
+        level: 5,
+        topic: "HOTS Kontekstual",
+        q: "Di sebuah sekolah, peluang seorang siswa menyukai olahraga adalah 0,60, peluang menyukai musik adalah 0,45, dan peluang menyukai keduanya adalah 0,30. Jika seorang siswa yang menyukai olahraga dipilih acak, peluang ia juga menyukai musik adalah...",
+        options: ["0,25", "0,30", "0,45", "0,50", "0,75"],
+        ans: 3,
+        explanation: "Gunakan rumus bersyarat: P(Musik | Olahraga) = P(Musik ∩ Olahraga) / P(Olahraga) = 0,30 / 0,60 = 0,50."
+      },
+      {
+        id: 504,
+        level: 5,
+        topic: "HOTS Campuran",
+        q: "Kotak I berisi 4 kelereng merah dan 2 putih. Kotak II berisi 3 merah dan 5 putih. Diambil 1 kelereng dari Kotak I dan dimasukkan ke Kotak II, lalu diambil 1 kelereng dari Kotak II. Peluang terambil kelereng putih dari Kotak II jika dari Kotak I terambil merah adalah...",
+        options: ["1/3", "4/9", "5/9", "2/3", "5/8"],
+        ans: 2,
+        explanation: "Setelah 1 merah dari Kotak I masuk ke Kotak II, isi Kotak II menjadi 4 merah dan 5 putih (total 9 kelereng). Maka P(Putih dari Kotak II | Merah Kotak I) = 5/9."
+      }
+    ];
+
+    /* =========================================================================
+       3. CHARACTER RENDERER (3 EXPRESSIVE ANIMATED CHARACTERS)
+       ========================================================================= */
+    const CharacterArtist = {
+      draw(ctx, type, x, y, z, scale, runPhase, isJumping, isStunned, label = "") {
+        ctx.save();
+        // Ground shadow (scales down slightly as character jumps higher)
+        const shadowScale = Math.max(0.45, 1 - z / 160);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 6 * scale, 20 * scale * shadowScale, 8 * scale * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Apply elevation z
+        const drawY = y - z;
+        ctx.translate(x, drawY);
+
+        // Squash & stretch physics
+        let sx = scale;
+        let sy = scale;
+        if (isJumping) {
+          sx = scale * 0.88;
+          sy = scale * 1.14;
+        } else if (runPhase > 0) {
+          const bounce = Math.abs(Math.sin(runPhase));
+          sx = scale * (1 + (1 - bounce) * 0.06);
+          sy = scale * (1 - (1 - bounce) * 0.06);
+          ctx.translate(0, -bounce * 5 * scale);
+        }
+
+        if (isStunned) {
+          ctx.rotate(Math.sin(performance.now() * 0.025) * 0.25);
+        }
+
+        ctx.scale(sx, sy);
+
+        const swing = Math.sin(runPhase) * 8;
+
+        if (type === 'girl') {
+          this._drawGirl(ctx, swing, runPhase, isJumping);
+        } else if (type === 'boy') {
+          this._drawBoy(ctx, swing, runPhase, isJumping);
+        } else {
+          this._drawCat(ctx, swing, runPhase, isJumping);
+        }
+
+        // Stunned spinning stars
+        if (isStunned) {
+          const t = performance.now() * 0.008;
+          for (let i = 0; i < 3; i++) {
+            const ang = t + (i * Math.PI * 2) / 3;
+            const starX = Math.cos(ang) * 18;
+            const starY = -56 + Math.sin(ang) * 6;
+            ctx.fillStyle = "#FACC15";
+            ctx.beginPath();
+            ctx.arc(starX, starY, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+
+        // Floating Name Tag above character
+        if (label) {
+          ctx.save();
+          ctx.font = `700 ${Math.max(11, Math.round(12 * scale))}px 'Fredoka', sans-serif`;
+          const textW = ctx.measureText(label).width;
+          const tagY = drawY - 66 * scale;
+          ctx.fillStyle = label === "KAMU" ? "#FACC15" : "rgba(15, 23, 42, 0.72)";
+          ctx.beginPath();
+          ctx.roundRect(x - textW / 2 - 8, tagY - 12, textW + 16, 18, 9);
+          ctx.fill();
+          ctx.fillStyle = label === "KAMU" ? "#422006" : "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.fillText(label, x, tagY + 1);
+          ctx.restore();
+        }
+      },
+
+      _drawLegsAndArms(ctx, swing, shoeColor, skinColor, sleeveColor) {
+        // Legs
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath();
+        ctx.roundRect(-11, -10 + swing * 0.4, 9, 13, 4);
+        ctx.roundRect(2, -10 - swing * 0.4, 9, 13, 4);
+        ctx.fill();
+
+        // Arms
+        ctx.fillStyle = sleeveColor;
+        ctx.beginPath();
+        ctx.roundRect(-21, -28 - swing * 0.5, 7, 14, 4);
+        ctx.roundRect(14, -28 + swing * 0.5, 7, 14, 4);
+        ctx.fill();
+      },
+
+      _drawFace(ctx, eyeColor = "#1e293b") {
+        // Eyes
+        ctx.fillStyle = eyeColor;
+        ctx.beginPath();
+        ctx.ellipse(-6, -39, 2.6, 3.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(6, -39, 2.6, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eye Shine
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(-6.8, -40.2, 1.1, 0, Math.PI * 2);
+        ctx.arc(5.2, -40.2, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rosy cheeks
+        ctx.fillStyle = "rgba(244, 63, 94, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(-10, -35, 3.2, 1.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(10, -35, 3.2, 1.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Happy Smile
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(0, -35.5, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      },
+
+      // 1. RANI (Cewek Sporty-Cute dengan Headband & Ponytail)
+      _drawGirl(ctx, swing, runPhase, isJumping) {
+        this._drawLegsAndArms(ctx, swing, "#EC4899", "#FDE68A", "#F472B6");
+
+        // Sporty Dress / Torso
+        ctx.fillStyle = "#FF3E8A";
+        ctx.beginPath();
+        ctx.roundRect(-14, -30, 28, 22, 8);
+        ctx.fill();
+        // White stripe
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(-13, -21, 26, 3.5);
+
+        // Dynamic Ponytail (behind head)
+        const tailWave = Math.sin(runPhase * 1.4) * 5 + (isJumping ? 6 : 0);
+        ctx.fillStyle = "#7C2D12";
+        ctx.beginPath();
+        ctx.ellipse(14, -44 + tailWave * 0.4, 10, 6, 0.4 + tailWave * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head
+        ctx.fillStyle = "#FFEDD5";
+        ctx.beginPath();
+        ctx.arc(0, -39, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair Bangs
+        ctx.fillStyle = "#7C2D12";
+        ctx.beginPath();
+        ctx.arc(0, -42, 15.2, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Bright Mint Sport Headband
+        ctx.fillStyle = "#06D6A0";
+        ctx.beginPath();
+        ctx.roundRect(-15, -47, 30, 5, 3);
+        ctx.fill();
+
+        this._drawFace(ctx);
+      },
+
+      // 2. BIMA (Cowok Stylish dengan Topi Kasual & Jaket Biru)
+      _drawBoy(ctx, swing, runPhase, isJumping) {
+        this._drawLegsAndArms(ctx, swing, "#1D4ED8", "#FDE68A", "#38BDF8");
+
+        // Jacket Torso
+        ctx.fillStyle = "#0284C7";
+        ctx.beginPath();
+        ctx.roundRect(-15, -30, 30, 22, 7);
+        ctx.fill();
+        // Yellow inner shirt
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(-4, -30, 8, 22);
+
+        // Head
+        ctx.fillStyle = "#FFEDD5";
+        ctx.beginPath();
+        ctx.arc(0, -39, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stylish Casual Cap (Reversed/Side Brim)
+        ctx.fillStyle = "#F97316";
+        ctx.beginPath();
+        ctx.arc(0, -42, 15.5, Math.PI, Math.PI * 2);
+        ctx.fill();
+        // Cap visor
+        ctx.fillStyle = "#EA580C";
+        ctx.beginPath();
+        ctx.roundRect(4, -45, 16, 4.5, 2.5);
+        ctx.fill();
+
+        this._drawFace(ctx);
+      },
+
+      // 3. MOCHI (Kucing Lucu dengan Telinga, Lonceng Emas & Ekor)
+      _drawCat(ctx, swing, runPhase, isJumping) {
+        // Wagging Cat Tail
+        const tailWag = Math.sin(runPhase * 1.5) * 0.35;
+        ctx.save();
+        ctx.translate(12, -14);
+        ctx.rotate(tailWag);
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(14, -8, 12, -20);
+        ctx.stroke();
+        ctx.restore();
+
+        this._drawLegsAndArms(ctx, swing, "#D97706", "#FDE68A", "#FBBF24");
+
+        // Cat Hoodie Body
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.roundRect(-15, -30, 30, 22, 9);
+        ctx.fill();
+
+        // White tummy patch
+        ctx.fillStyle = "#FEF3C7";
+        ctx.beginPath();
+        ctx.ellipse(0, -19, 8, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Red Collar & Golden Bell
+        ctx.fillStyle = "#EF4444";
+        ctx.fillRect(-12, -31, 24, 4);
+        ctx.fillStyle = "#FACC15";
+        ctx.beginPath();
+        ctx.arc(0, -28, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cat Ears
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.moveTo(-14, -46);
+        ctx.lineTo(-10, -59);
+        ctx.lineTo(-2, -50);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(14, -46);
+        ctx.lineTo(10, -59);
+        ctx.lineTo(2, -50);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner Pink Ears
+        ctx.fillStyle = "#F472B6";
+        ctx.beginPath();
+        ctx.moveTo(-12, -47);
+        ctx.lineTo(-10, -55);
+        ctx.lineTo(-4, -49);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(12, -47);
+        ctx.lineTo(10, -55);
+        ctx.lineTo(4, -49);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cat Head
+        ctx.fillStyle = "#FBBF24";
+        ctx.beginPath();
+        ctx.ellipse(0, -39, 16, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Whiskers
+        ctx.strokeStyle = "#78350F";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-17, -38); ctx.lineTo(-11, -37);
+        ctx.moveTo(-17, -34); ctx.lineTo(-11, -35);
+        ctx.moveTo(17, -38); ctx.lineTo(11, -37);
+        ctx.moveTo(17, -34); ctx.lineTo(11, -35);
+        ctx.stroke();
+
+        this._drawFace(ctx);
+      }
+    };
+
+    /* =========================================================================
+       4. UI NAVIGATION & CHARACTER PREVIEW LOOP
+       ========================================================================= */
+    const UI = {
+      selectedChar: 'girl',
+      previewAnimId: null,
+      toastTimeout: null,
+
+      showToast(msg, bgClass = "bg-indigo-600") {
+        const banner = document.getElementById('toastBanner');
+        const content = document.getElementById('toastContent');
+        content.textContent = msg;
+        content.className = `px-5 py-2.5 rounded-full font-display font-bold text-white shadow-xl border-2 border-white text-xs sm:text-base ${bgClass}`;
+        banner.classList.remove('opacity-0', '-translate-y-4');
+        banner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(this.toastTimeout);
+        this.toastTimeout = setTimeout(() => {
+          banner.classList.remove('opacity-100', 'translate-y-0');
+          banner.classList.add('opacity-0', '-translate-y-4');
+        }, 2300);
+      },
+
+      showScreen(screenId) {
+        ['screenTitle', 'screenCharSelect', 'screenLevelSelect', 'screenGame'].forEach(id => {
+          const el = document.getElementById(id);
+          if (id === screenId) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+
+        if (screenId === 'screenCharSelect') {
+          this.startCharPreviews();
+        } else {
+          this.stopCharPreviews();
+        }
+      },
+
+      openCharSelect() {
+        AudioEngine.playClick();
+        AudioEngine.startBgm(Game.selectedLevel);
+        document.getElementById('charScreenLevelBadge').textContent =
+          `Level ${Game.selectedLevel}: ${LEVELS_DATA[Game.selectedLevel - 1].name}`;
+        this.showScreen('screenCharSelect');
+      },
+
+      selectCharacter(charType) {
+        AudioEngine.playSelectChar();
+        this.selectedChar = charType;
+        ['girl', 'boy', 'cat'].forEach(t => {
+          const card = document.getElementById(`cardChar_${t}`);
+          const badge = card.querySelector('.selected-badge');
+          if (t === charType) {
+            card.classList.remove('opacity-90');
+            card.classList.add('border-pink-400', 'ring-4', 'ring-yellow-300');
+            badge.classList.remove('hidden');
+          } else {
+            card.classList.add('opacity-90');
+            card.classList.remove('border-pink-400', 'ring-4', 'ring-yellow-300');
+            badge.classList.add('hidden');
+          }
+        });
+      },
+
+      startCharPreviews() {
+        this.stopCharPreviews();
+        let phase = 0;
+        const render = () => {
+          phase += 0.14;
+          ['girl', 'boy', 'cat'].forEach(type => {
+            const cvs = document.getElementById(`previewCanvas_${type}`);
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            const isSel = this.selectedChar === type;
+            CharacterArtist.draw(ctx, type, 70, 112, 0, 1.45, isSel ? phase : phase * 0.4, false, false, "");
+          });
+          this.previewAnimId = requestAnimationFrame(render);
+        };
+        render();
+      },
+
+      stopCharPreviews() {
+        if (this.previewAnimId) {
+          cancelAnimationFrame(this.previewAnimId);
+          this.previewAnimId = null;
+        }
+      },
+
+      openLevelSelect() {
+        AudioEngine.playClick();
+        AudioEngine.startBgm(1);
+        const container = document.getElementById('levelListContainer');
+        container.innerHTML = LEVELS_DATA.map(lv => `
+          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 hover:border-indigo-400 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="bg-indigo-600 text-white font-display font-bold text-xs px-2.5 py-0.5 rounded-full">LEVEL ${lv.id}</span>
+                <h3 class="font-display font-bold text-lg text-slate-800">${lv.name}</h3>
+                <span class="bg-amber-100 text-amber-900 font-bold text-[11px] px-2.5 py-0.5 rounded-full">${lv.topic}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 font-semibold">${lv.desc}</p>
+              <div class="text-xs font-extrabold text-indigo-700">Rumus Kunci: ${lv.formula}</div>
+            </div>
+            <button onclick="UI.chooseLevelAndChar(${lv.id})" class="btn-3d btn-yellow px-5 py-2.5 text-sm shrink-0">
+              Mainkan ➡️
+            </button>
+          </div>
+        `).join('');
+        this.showScreen('screenLevelSelect');
+      },
+
+      chooseLevelAndChar(lvId) {
+        Game.selectedLevel = lvId;
+        this.openCharSelect();
+      },
+
+      backToTitleFromClear() {
+        AudioEngine.playClick();
+        document.getElementById('modalLevelClear').classList.add('hidden');
+        document.getElementById('modalLevelClear').classList.remove('flex');
+        this.showScreen('screenTitle');
+      }
+    };
+
+    /* =========================================================================
+       5. FOUR MANDATORY EDUCATIONAL MODULES (TUJUAN, MATERI, LATIHAN, REFLEKSI)
+       ========================================================================= */
+    const EduModal = {
+      activeTab: 'tujuan',
+      wasInGame: false,
+      practiceIndex: 0,
+      practiceScore: 0,
+      practiceAnswered: false,
+      reflectionData: {
+        mastered: "Ruang Sampel & Peluang Sederhana",
+        hardest: "Kejadian Bersyarat",
+        strategy: "Mendaftar anggota ruang sampel terlebih dahulu sebelum menghitung rumus.",
+        rating: 5,
+        note: ""
+      },
+
+      open(tab = 'tujuan', fromGame = false) {
+        AudioEngine.playClick();
+        this.wasInGame = fromGame;
+        if (fromGame && Game.state === 'playing') {
+          Game.state = 'paused';
+        }
+        const modal = document.getElementById('modalEdu');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        this.switchTab(tab);
+      },
+
+      close() {
+        AudioEngine.playClick();
+        const modal = document.getElementById('modalEdu');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (this.wasInGame && Game.state === 'paused') {
+          Game.state = 'playing';
+          Game.lastTime = performance.now();
+        }
+      },
+
+      switchTab(tab) {
+        this.activeTab = tab;
+        document.querySelectorAll('.edu-tab').forEach(btn => {
+          btn.classList.remove('bg-white', 'text-indigo-900', 'shadow');
+          btn.classList.add('bg-white/15', 'text-white');
+        });
+        const activeBtn = document.getElementById(`tabEdu_${tab}`);
+        if (activeBtn) {
+          activeBtn.classList.remove('bg-white/15', 'text-white');
+          activeBtn.classList.add('bg-white', 'text-indigo-900', 'shadow');
+        }
+
+        const body = document.getElementById('eduBodyContent');
+        if (tab === 'tujuan') body.innerHTML = this.renderTujuan();
+        if (tab === 'materi') body.innerHTML = this.renderMateri();
+        if (tab === 'latihan') body.innerHTML = this.renderLatihan();
+        if (tab === 'refleksi') body.innerHTML = this.renderRefleksi();
+      },
+
+      // UNSUR 1: TUJUAN PEMBELAJARAN
+      renderTujuan() {
+        return `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="bg-gradient-to-r from-sky-500 to-indigo-600 text-white p-5 rounded-3xl shadow-md">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1">Capaian & Tujuan Pembelajaran</div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl">Matematika Wajib Kelas XII — Peluang</h3>
+              <p class="text-xs sm:text-sm text-sky-100 mt-1 font-semibold">
+                Setelah bermain dan mempelajari seluruh tantangan di <b>Peluang Party!</b>, peserta didik diharapkan mampu:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 shadow-sm flex gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-display font-bold flex items-center justify-center text-lg shrink-0">1</div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-800 text-base">Menentukan Ruang Sampel & Peluang</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                    Mengidentifikasi ruang sampel <i>n(S)</i>, titik sampel, serta menghitung nilai peluang kejadian sederhana <i>P(A) = n(A)/n(S)</i> secara tepat.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border-2 border-emerald-200 shadow-sm flex gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-display font-bold flex items-center justify-center text-lg shrink-0">2</div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-800 text-base">Komplemen & Frekuensi Harapan</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                    Menentukan peluang komplemen suatu kejadian <i>P(A')</i> dan memperkirakan frekuensi harapan kemunculan kejadian pada percobaan berulang.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 shadow-sm flex gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 font-display font-bold flex items-center justify-center text-lg shrink-0">3</div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-800 text-base">Menganalisis Kejadian Majemuk</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                    Membedakan dan menghitung peluang kejadian saling lepas, tidak saling lepas, dan kejadian saling bebas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border-2 border-pink-200 shadow-sm flex gap-3">
+                <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 font-display font-bold flex items-center justify-center text-lg shrink-0">4</div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-800 text-base">Peluang Bersyarat & Masalah Kontekstual</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                    Menyelesaikan masalah kontekstual/HOTS yang berkaitan dengan peluang kejadian bersyarat <i>P(A|B)</i> dalam kehidupan sehari-hari.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // UNSUR 2: MATERI AJAR
+      renderMateri() {
+        return `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">📖 Ringkasan Materi & Rumus Peluang</h3>
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">5 Topik Sesuai Level Permainan</span>
+            </div>
+
+            ${MATERI_TOPICS.map(m => `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">${m.title}</h4>
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${m.color}">${m.badge}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 font-semibold leading-relaxed">${m.concept}</p>
+
+                <div class="bg-slate-900 text-amber-300 rounded-xl p-3 font-mono text-xs sm:text-sm space-y-1">
+                  ${m.formulas.map(f => `<div>• ${f}</div>`).join('')}
+                </div>
+
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-3 rounded-r-xl text-xs sm:text-sm space-y-1">
+                  <div class="font-extrabold text-indigo-900">💡 Contoh Soal:</div>
+                  <div class="text-slate-700 font-semibold">${m.exampleQ}</div>
+                  <div class="font-bold text-emerald-700 pt-1">Penyelesaian: ${m.exampleSol}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      // UNSUR 3: LATIHAN SOAL INTERAKTIF (5 OPSI A-E)
+      renderLatihan() {
+        const total = QUESTION_BANK.length;
+        const qObj = QUESTION_BANK[this.practiceIndex % total];
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        return `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 bg-white p-3.5 rounded-2xl border-2 border-purple-200">
+              <div>
+                <span class="text-xs font-extrabold uppercase text-purple-600">Bank Soal Standar SMA (20 Soal)</span>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">
+                  Soal ${this.practiceIndex + 1} dari ${total} • <span class="text-indigo-600">${qObj.topic}</span>
+                </h3>
+              </div>
+              <div class="bg-amber-100 text-amber-900 font-display font-bold px-3.5 py-1.5 rounded-xl text-sm">
+                Skor Latihan: ${this.practiceScore}
+              </div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border-2 border-slate-200 shadow-sm space-y-3">
+              <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${qObj.q}</p>
+
+              <div class="space-y-2" id="latihanOptions">
+                ${qObj.options.map((opt, idx) => `
+                  <button onclick="EduModal.answerLatihan(${idx})"
+                    class="latihan-opt-btn w-full text-left p-3 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-3 transition">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 font-display font-bold flex items-center justify-center shrink-0">
+                      ${letters[idx]}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div id="latihanFeedback" class="hidden rounded-2xl p-3.5 border-2 text-xs sm:text-sm space-y-1"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="EduModal.prevLatihan()" class="btn-3d btn-blue px-4 py-2 text-xs sm:text-sm">
+                ⬅️ Sebelumnya
+              </button>
+              <button onclick="EduModal.nextLatihan()" class="btn-3d btn-yellow px-5 py-2 text-xs sm:text-sm">
+                Soal Berikutnya ➡️
+              </button>
+            </div>
+          </div>
+        `;
+      },
+
+      answerLatihan(chosenIdx) {
+        if (this.practiceAnswered) return;
+        this.practiceAnswered = true;
+        const qObj = QUESTION_BANK[this.practiceIndex % QUESTION_BANK.length];
+        const isCorrect = chosenIdx === qObj.ans;
+
+        if (isCorrect) {
+          this.practiceScore += 10;
+          AudioEngine.playCorrect();
+        } else {
+          AudioEngine.playWrong();
+        }
+
+        const btns = document.querySelectorAll('.latihan-opt-btn');
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === qObj.ans) {
+            btn.classList.remove('border-slate-200');
+            btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+          } else if (idx === chosenIdx && !isCorrect) {
+            btn.classList.remove('border-slate-200');
+            btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+          }
+        });
+
+        const fb = document.getElementById('latihanFeedback');
+        fb.classList.remove('hidden');
+        fb.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'border-emerald-300' : 'border-rose-300');
+        fb.innerHTML = `
+          <div class="font-display font-bold text-base ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${isCorrect ? '✅ Jawaban Kamu Benar! (+10 Poin)' : '❌ Kurang Tepat! Perhatikan Pembahasannya:'}
+          </div>
+          <div class="text-slate-700 font-semibold leading-relaxed">${qObj.explanation}</div>
+        `;
+      },
+
+      nextLatihan() {
+        AudioEngine.playClick();
+        this.practiceIndex = (this.practiceIndex + 1) % QUESTION_BANK.length;
+        this.practiceAnswered = false;
+        this.switchTab('latihan');
+      },
+
+      prevLatihan() {
+        AudioEngine.playClick();
+        this.practiceIndex = (this.practiceIndex - 1 + QUESTION_BANK.length) % QUESTION_BANK.length;
+        this.practiceAnswered = false;
+        this.switchTab('latihan');
+      },
+
+      // UNSUR 4: REFLEKSI PEMBELAJARAN
+      renderRefleksi() {
+        const d = this.reflectionData;
+        const topics = [
+          "Ruang Sampel & Peluang Sederhana",
+          "Peluang Komplemen & Frekuensi Harapan",
+          "Kejadian Saling Lepas & Tidak Saling Lepas",
+          "Kejadian Saling Bebas",
+          "Peluang Kejadian Bersyarat"
+        ];
+
+        return `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="bg-gradient-to-r from-pink-500 to-rose-600 text-white p-4 sm:p-5 rounded-3xl shadow-md">
+              <h3 class="font-display font-bold text-xl sm:text-2xl">🪞 Refleksi Pembelajaran Diri</h3>
+              <p class="text-xs sm:text-sm text-pink-100 font-semibold mt-0.5">
+                Evaluasi pemahamanmu setelah mengikuti balapan edukasi Peluang!
+              </p>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border-2 border-slate-200 shadow-sm space-y-4">
+              <div>
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  1. Materi Peluang yang paling sudah kamu kuasai:
+                </label>
+                <select id="refMastered" class="w-full p-2.5 rounded-xl border-2 border-slate-300 font-bold text-sm text-slate-700 bg-slate-50">
+                  ${topics.map(t => `<option value="${t}" ${d.mastered === t ? 'selected' : ''}>${t}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  2. Bagian yang masih perlu kamu latih lebih lanjut:
+                </label>
+                <select id="refHardest" class="w-full p-2.5 rounded-xl border-2 border-slate-300 font-bold text-sm text-slate-700 bg-slate-50">
+                  ${topics.map(t => `<option value="${t}" ${d.hardest === t ? 'selected' : ''}>${t}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  3. Strategi utama yang kamu gunakan saat menyelesaikan soal peluang:
+                </label>
+                <input id="refStrategy" type="text" value="${d.strategy}"
+                  class="w-full p-2.5 rounded-xl border-2 border-slate-300 font-semibold text-sm text-slate-700"
+                  placeholder="Contoh: Menentukan n(S) terlebih dahulu, lalu cek apakah kejadian saling lepas/bebas..." />
+              </div>
+
+              <div>
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  4. Tingkat kepercayaan dirimu pada materi Peluang (1 - 5 Bintang):
+                </label>
+                <div class="flex items-center gap-2" id="refStars">
+                  ${[1, 2, 3, 4, 5].map(num => `
+                    <button type="button" onclick="EduModal.setRating(${num})"
+                      class="text-2xl sm:text-3xl transition transform hover:scale-110 ${num <= d.rating ? 'grayscale-0' : 'opacity-35'}">
+                      ⭐
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  5. Catatan atau pesan untuk dirimu sendiri:
+                </label>
+                <textarea id="refNote" rows="2" class="w-full p-2.5 rounded-xl border-2 border-slate-300 font-semibold text-sm text-slate-700"
+                  placeholder="Tulis kesimpulan singkatmu hari ini...">${d.note}</textarea>
+              </div>
+
+              <button onclick="EduModal.saveReflection()" class="btn-3d btn-mint w-full py-3 text-base">
+                💾 Simpan & Lihat Kartu Refleksi
+              </button>
+            </div>
+
+            <div id="reflectionSummaryCard" class="hidden bg-gradient-to-br from-indigo-900 to-purple-900 text-white p-5 rounded-3xl border-4 border-amber-300 shadow-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="bg-amber-400 text-amber-950 font-display font-bold text-xs px-3 py-1 rounded-full">KARTU REFLEKSI SISWA</span>
+                <span id="sumRating" class="text-lg">⭐⭐⭐⭐⭐</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-amber-300">Ringkasan Hasil Belajar Peluang</h4>
+              <p class="text-xs sm:text-sm"><b>✅ Paling Dikuasai:</b> <span id="sumMastered"></span></p>
+              <p class="text-xs sm:text-sm"><b>🎯 Fokus Latihan Berikutnya:</b> <span id="sumHardest"></span></p>
+              <p class="text-xs sm:text-sm"><b>🧠 Strategi Penyelesaian:</b> <span id="sumStrategy"></span></p>
+              <p class="text-xs sm:text-sm"><b>📝 Catatan Diri:</b> <span id="sumNote"></span></p>
+            </div>
+          </div>
+        `;
+      },
+
+      setRating(num) {
+        AudioEngine.playClick();
+        this.reflectionData.rating = num;
+        this.switchTab('refleksi');
+      },
+
+      saveReflection() {
+        AudioEngine.playCorrect();
+        this.reflectionData.mastered = document.getElementById('refMastered').value;
+        this.reflectionData.hardest = document.getElementById('refHardest').value;
+        this.reflectionData.strategy = document.getElementById('refStrategy').value || "Memahami konsep soal dengan teliti.";
+        this.reflectionData.note = document.getElementById('refNote').value || "Terus berlatih soal Peluang agar semakin mahir!";
+
+        const card = document.getElementById('reflectionSummaryCard');
+        card.classList.remove('hidden');
+        document.getElementById('sumRating').textContent = "⭐".repeat(this.reflectionData.rating);
+        document.getElementById('sumMastered').textContent = this.reflectionData.mastered;
+        document.getElementById('sumHardest').textContent = this.reflectionData.hardest;
+        document.getElementById('sumStrategy').textContent = this.reflectionData.strategy;
+        document.getElementById('sumNote').textContent = this.reflectionData.note;
+        card.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    /* =========================================================================
+       6. MAIN 2.5D PARTY OBSTACLE RACE ENGINE
+       ========================================================================= */
+    const Game = {
+      canvas: null,
+      ctx: null,
+      width: 800,
+      height: 600,
+      selectedLevel: 1,
+      state: 'idle', // 'idle', 'playing', 'quiz', 'paused', 'finished'
+      lastTime: 0,
+      animFrame: null,
+
+      // Player & Competitors
+      player: null,
+      bots: [],
+      obstacles: [],
+      boostPads: [],
+      gates: [],
+      particles: [],
+      confetti: [],
+
+      // Stats
+      score: 0,
+      quizCorrectCount: 0,
+      quizTotalCount: 0,
+      activeGate: null,
+      usedQuestionIds: new Set(),
+
+      // Input states
+      keys: {},
+      joyVec: { x: 0, y: 0 },
+
+      init() {
+        this.canvas = document.getElementById('gameCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.bindInputs();
+        window.addEventListener('resize', () => this.resizeCanvas());
+        this.resizeCanvas();
+      },
+
+      resizeCanvas() {
+        const container = document.getElementById('canvasContainer');
+        if (!container || !this.canvas) return;
+        const rect = container.getBoundingClientRect();
+        this.width = Math.max(320, rect.width);
+        this.height = Math.max(300, rect.height);
+        this.canvas.width = this.width;
+        this.canvas.height = this.height;
+      },
+
+      bindInputs() {
+        window.addEventListener('keydown', e => {
+          this.keys[e.code] = true;
+          if (e.code === 'Space' && this.state === 'playing') {
+            e.preventDefault();
+            this.jumpPlayer();
+          }
+        });
+        window.addEventListener('keyup', e => {
+          this.keys[e.code] = false;
+        });
+
+        // Touch Joystick
+        const zone = document.getElementById('joystickZone');
+        const knob = document.getElementById('joystickKnob');
+        let touching = false;
+
+        const updateJoy = (clientX, clientY) => {
+          const rect = zone.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = rect.width * 0.36;
+          let dx = clientX - cx;
+          let dy = clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          knob.style.transform = `translate(${dx}px, ${dy}px)`;
+          this.joyVec.x = dx / maxR;
+          this.joyVec.y = dy / maxR;
+        };
+
+        const resetJoy = () => {
+          touching = false;
+          knob.style.transform = `translate(0px, 0px)`;
+          this.joyVec.x = 0;
+          this.joyVec.y = 0;
+        };
+
+        zone.addEventListener('touchstart', e => {
+          e.preventDefault();
+          touching = true;
+          updateJoy(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+
+        zone.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (!touching) return;
+          updateJoy(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+
+        zone.addEventListener('touchend', resetJoy);
+        zone.addEventListener('touchcancel', resetJoy);
+
+        // Jump Button
+        const btnJump = document.getElementById('btnTouchJump');
+        btnJump.addEventListener('touchstart', e => {
+          e.preventDefault();
+          if (this.state === 'playing') this.jumpPlayer();
+        }, { passive: false });
+        btnJump.addEventListener('mousedown', () => {
+          if (this.state === 'playing') this.jumpPlayer();
+        });
+      },
+
+      jumpPlayer() {
+        if (!this.player) return;
+        if (this.player.z === 0 && this.player.stunTimer <= 0) {
+          this.player.vz = 470;
+          AudioEngine.playJump();
+          this.spawnDust(this.player.lane, this.player.dist, 7, "#FFFFFF");
+        }
+      },
+
+      startLevel(levelId) {
+        AudioEngine.playClick();
+        this.selectedLevel = levelId;
+        const lv = LEVELS_DATA[levelId - 1];
+
+        UI.showScreen('screenGame');
+        this.resizeCanvas();
+        AudioEngine.startBgm(levelId);
+
+        // Reset session stats
+        this.score = 0;
+        this.quizCorrectCount = 0;
+        this.quizTotalCount = 0;
+        this.particles = [];
+        this.confetti = [];
+        this.activeGate = null;
+
+        // Update HUD labels
+        document.getElementById('hudLevelBadge').textContent = `LV ${lv.id}`;
+        document.getElementById('hudLevelTitle').textContent = lv.name;
+        document.getElementById('hudScore').textContent = "0";
+
+        // Setup Checkpoint Dots on HUD progress bar
+        const markers = document.getElementById('hudCheckpointMarkers');
+        markers.innerHTML = lv.gates.map(gDist => {
+          const pct = Math.min(96, (gDist / lv.length) * 100);
+          return `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-pink-500 border-2 border-white" style="left:${pct}%"></div>`;
+        }).join('');
+
+        // Create Player & 2 AI Competitors (the unselected characters)
+        const allChars = [
+          { type: 'girl', name: 'Rani' },
+          { type: 'boy', name: 'Bima' },
+          { type: 'cat', name: 'Mochi' }
+        ];
+        const chosenType = UI.selectedChar;
+        const aiList = allChars.filter(c => c.type !== chosenType);
+
+        this.player = {
+          type: chosenType,
+          name: "KAMU",
+          lane: 0,       // -1 (left) to +1 (right)
+          dist: 80,      // forward distance along track
+          z: 0,
+          vz: 0,
+          speed: 0,
+          boostTimer: 0,
+          stunTimer: 0,
+          runPhase: 0,
+          finished: false
+        };
+
+        this.bots = aiList.map((bot, idx) => ({
+          type: bot.type,
+          name: bot.name,
+          lane: idx === 0 ? -0.55 : 0.55,
+          targetLane: idx === 0 ? -0.55 : 0.55,
+          dist: 60 + idx * 15,
+          z: 0,
+          vz: 0,
+          baseSpeed: 215 + levelId * 14 + idx * 12,
+          stunTimer: 0,
+          runPhase: idx * 2,
+          aiDecisionTimer: 0,
+          finished: false
+        }));
+
+        this.buildTrackEntities(lv);
+
+        this.state = 'playing';
+        this.lastTime = performance.now();
+        if (this.animFrame) cancelAnimationFrame(this.animFrame);
+        this.loop(this.lastTime);
+      },
+
+      buildTrackEntities(lv) {
+        this.obstacles = [];
+        this.boostPads = [];
+        this.gates = [];
+
+        // Create Quiz Gates
+        lv.gates.forEach((gDist, idx) => {
+          this.gates.push({
+            index: idx + 1,
+            dist: gDist,
+            passed: false,
+            pulse: 0
+          });
+        });
+
+        // Populate Obstacles & Boost Pads between start and finish
+        for (let d = 360; d < lv.length - 250; d += 210) {
+          // Keep clear buffer near quiz gates
+          const nearGate = lv.gates.some(gd => Math.abs(gd - d) < 165);
+          if (nearGate) continue;
+
+          const roll = (d * 7 + lv.id * 13) % 10;
+
+          if (roll < 3) {
+            // Moving Bouncer Bumper
+            this.obstacles.push({
+              kind: 'bumper',
+              dist: d,
+              lane: ((d % 3) - 1) * 0.5,
+              dir: (d % 2 === 0 ? 1 : -1),
+              speed: 0.9 + lv.id * 0.16,
+              radius: 0.22
+            });
+          } else if (roll < 6) {
+            // Spinning Sweeper Bar (can be jumped over!)
+            this.obstacles.push({
+              kind: 'sweeper',
+              dist: d,
+              lane: 0,
+              angle: (d % 6),
+              rotSpeed: (2.0 + lv.id * 0.28) * (d % 2 === 0 ? 1 : -1),
+              length: 0.85
+            });
+          } else if (roll < 8) {
+            // Moving Hazard Block
+            this.obstacles.push({
+              kind: 'block',
+              dist: d,
+              lane: (roll === 6 ? -0.45 : 0.45),
+              dir: 1,
+              speed: 0.75 + lv.id * 0.12,
+              width: 0.34
+            });
+          } else {
+            // Golden Speed Boost Pad!
+            this.boostPads.push({
+              dist: d,
+              lane: ((d % 3) - 1) * 0.52
+            });
+          }
+        }
+      },
+
+      pauseToMenu() {
+        AudioEngine.playClick();
+        this.state = 'idle';
+        if (this.animFrame) cancelAnimationFrame(this.animFrame);
+        UI.showScreen('screenTitle');
+      },
+
+      loop(now) {
+        const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+        this.lastTime = now;
+
+        if (this.state === 'playing' || this.state === 'finished') {
+          this.update(dt);
+          this.render();
+        }
+
+        if (this.state !== 'idle') {
+          this.animFrame = requestAnimationFrame(t => this.loop(t));
+        }
+      },
+
+      update(dt) {
+        const lv = LEVELS_DATA[this.selectedLevel - 1];
+
+        // 1. Update Obstacles
+        this.obstacles.forEach(ob => {
+          if (ob.kind === 'bumper' || ob.kind === 'block') {
+            ob.lane += ob.dir * ob.speed * dt;
+            if (ob.lane > 0.78) { ob.lane = 0.78; ob.dir = -1; }
+            if (ob.lane < -0.78) { ob.lane = -0.78; ob.dir = 1; }
+          } else if (ob.kind === 'sweeper') {
+            ob.angle += ob.rotSpeed * dt;
+          }
+        });
+
+        // 2. Update Player Physics
+        const p = this.player;
+        if (this.state === 'playing') {
+          if (p.stunTimer > 0) {
+            p.stunTimer -= dt;
+            p.dist = Math.max(40, p.dist - 95 * dt);
+          } else {
+            // Lateral input
+            let moveX = this.joyVec.x;
+            let moveY = -this.joyVec.y; // up on joystick = forward
+
+            if (this.keys['ArrowLeft'] || this.keys['KeyA']) moveX -= 1;
+            if (this.keys['ArrowRight'] || this.keys['KeyD']) moveX += 1;
+            if (this.keys['ArrowUp'] || this.keys['KeyW']) moveY += 1;
+            if (this.keys['ArrowDown'] || this.keys['KeyS']) moveY -= 1;
+
+            moveX = Math.max(-1, Math.min(1, moveX));
+            moveY = Math.max(-1, Math.min(1, moveY));
+
+            p.lane += moveX * 1.85 * dt;
+            p.lane = Math.max(-0.88, Math.min(0.88, p.lane));
+
+            // Forward auto-cruise + manual acceleration/braking
+            const baseCruise = 235 + (this.selectedLevel - 1) * 10;
+            const boostAdd = p.boostTimer > 0 ? 155 : 0;
+            if (p.boostTimer > 0) p.boostTimer -= dt;
+
+            const manualDelta = moveY * 115;
+            const targetSpeed = Math.max(90, baseCruise + manualDelta + boostAdd);
+            p.speed += (targetSpeed - p.speed) * 8 * dt;
+            p.dist += p.speed * dt;
+            p.runPhase += (p.speed * 0.045) * dt;
+
+            // Running dust particles
+            if (p.z === 0 && Math.random() < 0.28) {
+              this.spawnDust(p.lane, p.dist - 10, 1, p.boostTimer > 0 ? "#FACC15" : "rgba(255,255,255,0.7)");
+            }
+          }
+
+          // Vertical Jump Gravity
+          if (p.z > 0 || p.vz !== 0) {
+            p.z += p.vz * dt;
+            p.vz -= 1280 * dt;
+            if (p.z <= 0) {
+              p.z = 0;
+              p.vz = 0;
+              AudioEngine.playLand();
+              this.spawnDust(p.lane, p.dist, 5, "#FFFFFF");
+            }
+          }
+
+          // Check Boost Pads
+          this.boostPads.forEach(bp => {
+            if (Math.abs(p.dist - bp.dist) < 35 && Math.abs(p.lane - bp.lane) < 0.25 && p.z < 15) {
+              if (p.boostTimer <= 0.2) {
+                AudioEngine.playBoost();
+                UI.showToast("⚡ SPEED BOOST!", "bg-amber-500");
+              }
+              p.boostTimer = 1.2;
+              this.spawnDust(p.lane, p.dist, 6, "#FDE047");
+            }
+          });
+
+          // Check Obstacle Collisions
+          if (p.stunTimer <= 0) {
+            for (const ob of this.obstacles) {
+              if (ob.kind === 'bumper') {
+                if (Math.abs(p.dist - ob.dist) < 32 && Math.abs(p.lane - ob.lane) < ob.radius && p.z < 38) {
+                  this.triggerStun(p, ob.lane);
+                  break;
+                }
+              } else if (ob.kind === 'block') {
+                if (Math.abs(p.dist - ob.dist) < 30 && Math.abs(p.lane - ob.lane) < ob.width && p.z < 34) {
+                  this.triggerStun(p, ob.lane);
+                  break;
+                }
+              } else if (ob.kind === 'sweeper') {
+                // Sweeper bar sweeps across lane; player can jump over (z > 28)
+                const barX = Math.cos(ob.angle) * ob.length;
+                if (Math.abs(p.dist - ob.dist) < 26 && p.z < 28) {
+                  if ((barX >= 0 && p.lane >= -0.08 && p.lane <= barX + 0.12) ||
+                      (barX < 0 && p.lane <= 0.08 && p.lane >= barX - 0.12)) {
+                    this.triggerStun(p, 0);
+                    break;
+                  }
+                }
+              }
+            }
+          }
+
+          // Check Checkpoint Quiz Gates
+          for (const gate of this.gates) {
+            gate.pulse += dt * 4;
+            if (!gate.passed && p.dist >= gate.dist) {
+              this.triggerQuizGate(gate);
+              return;
+            }
+          }
+
+          // Check Finish Line
+          if (p.dist >= lv.length) {
+            this.triggerLevelFinish();
+          }
+        }
+
+        // 3. Update AI Bots
+        this.bots.forEach(bot => {
+          if (bot.finished) return;
+          bot.aiDecisionTimer -= dt;
+          if (bot.aiDecisionTimer <= 0) {
+            bot.aiDecisionTimer = 0.45 + Math.random() * 0.4;
+            bot.targetLane = (Math.random() * 1.4 - 0.7);
+          }
+
+          // Dodge nearby obstacle & jump over sweepers
+          for (const ob of this.obstacles) {
+            const ahead = ob.dist - bot.dist;
+            if (ahead > 20 && ahead < 130) {
+              if (ob.kind === 'sweeper' && bot.z === 0) {
+                bot.vz = 450;
+              } else if (Math.abs(bot.lane - ob.lane) < 0.35) {
+                bot.targetLane = ob.lane > 0 ? -0.55 : 0.55;
+              }
+            }
+          }
+
+          bot.lane += (bot.targetLane - bot.lane) * 3.5 * dt;
+          bot.dist += bot.baseSpeed * dt;
+          bot.runPhase += 11 * dt;
+
+          if (bot.z > 0 || bot.vz !== 0) {
+            bot.z += bot.vz * dt;
+            bot.vz -= 1280 * dt;
+            if (bot.z <= 0) { bot.z = 0; bot.vz = 0; }
+          }
+
+          if (bot.dist >= lv.length) {
+            bot.finished = true;
+          }
+        });
+
+        // 4. Update Particles & Confetti
+        this.particles.forEach(pt => {
+          pt.dist += pt.vd * dt;
+          pt.lane += pt.vl * dt;
+          pt.z += pt.vz * dt;
+          pt.life -= dt;
+        });
+        this.particles = this.particles.filter(pt => pt.life > 0);
+
+        this.confetti.forEach(cf => {
+          cf.y += cf.vy * dt;
+          cf.x += Math.sin(cf.phase += dt * 5) * 40 * dt;
+          cf.rot += cf.vrot * dt;
+        });
+
+        // 5. Update Top HUD Progress & Rank
+        const pct = Math.min(100, Math.max(0, (p.dist / lv.length) * 100));
+        document.getElementById('hudProgressFill').style.width = `${pct}%`;
+        document.getElementById('hudPlayerDot').style.left = `${pct}%`;
+
+        let rank = 1;
+        this.bots.forEach(b => { if (b.dist > p.dist) rank++; });
+        document.getElementById('hudRank').textContent = `Posisi ${rank}/3`;
+      },
+
+      triggerStun(p, hazardLane) {
+        p.stunTimer = 0.75;
+        p.boostTimer = 0;
+        p.vz = 220;
+        p.lane += (p.lane >= hazardLane ? 0.25 : -0.25);
+        p.lane = Math.max(-0.85, Math.min(0.85, p.lane));
+        AudioEngine.playBounce();
+        this.spawnDust(p.lane, p.dist, 10, "#FB7185");
+        UI.showToast("💥 Terpental! Lompat atau hindari rintangan!", "bg-rose-600");
+      },
+
+      spawnDust(lane, dist, count, color) {
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            lane: lane + (Math.random() - 0.5) * 0.14,
+            dist: dist + (Math.random() - 0.5) * 16,
+            z: 4 + Math.random() * 12,
+            vl: (Math.random() - 0.5) * 0.4,
+            vd: -20 - Math.random() * 40,
+            vz: 30 + Math.random() * 55,
+            size: 4 + Math.random() * 5,
+            color,
+            life: 0.35 + Math.random() * 0.25
+          });
+        }
+      },
+
+      /* =====================================================================
+         CHECKPOINT QUIZ INTEGRATION
+         ===================================================================== */
+      triggerQuizGate(gate) {
+        this.state = 'quiz';
+        this.activeGate = gate;
+        AudioEngine.playCheckpoint();
+
+        const lv = LEVELS_DATA[this.selectedLevel - 1];
+        // Pick question matching current level (fallback to full bank if exhausted)
+        let pool = QUESTION_BANK.filter(q => q.level === this.selectedLevel && !this.usedQuestionIds.has(q.id));
+        if (pool.length === 0) {
+          pool = QUESTION_BANK.filter(q => q.level === this.selectedLevel);
+        }
+        const qObj = pool[Math.floor(Math.random() * pool.length)];
+        this.usedQuestionIds.add(qObj.id);
+        this.currentQuizObj = qObj;
+
+        document.getElementById('quizGateLabel').textContent =
+          `GERBANG CHECKPOINT ${gate.index}/3 • LEVEL ${lv.id}`;
+        document.getElementById('quizTopicLabel').textContent = qObj.topic;
+        document.getElementById('quizQuestionText').textContent = qObj.q;
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const optContainer = document.getElementById('quizOptionsContainer');
+        optContainer.innerHTML = qObj.options.map((opt, idx) => `
+          <button onclick="Game.submitGateAnswer(${idx})"
+            class="gate-opt-btn w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-3 transition">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-display font-bold flex items-center justify-center shrink-0">
+              ${letters[idx]}
+            </span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('quizFeedbackBox').classList.add('hidden');
+        document.getElementById('quizFooter').classList.add('hidden');
+
+        const modal = document.getElementById('modalQuiz');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      submitGateAnswer(chosenIdx) {
+        const qObj = this.currentQuizObj;
+        const isCorrect = chosenIdx === qObj.ans;
+        this.quizTotalCount++;
+
+        const btns = document.querySelectorAll('.gate-opt-btn');
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === qObj.ans) {
+            btn.classList.remove('border-slate-200');
+            btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+          } else if (idx === chosenIdx && !isCorrect) {
+            btn.classList.remove('border-slate-200');
+            btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+          }
+        });
+
+        const fbBox = document.getElementById('quizFeedbackBox');
+        const fbTitle = document.getElementById('quizFeedbackTitle');
+        const fbExp = document.getElementById('quizFeedbackExplanation');
+
+        fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+        if (isCorrect) {
+          this.quizCorrectCount++;
+          this.score += 250;
+          document.getElementById('hudScore').textContent = this.score;
+          AudioEngine.playCorrect();
+
+          fbBox.classList.add('bg-emerald-50', 'border-emerald-300');
+          fbTitle.className = "font-display font-bold text-base sm:text-lg mb-1 text-emerald-800";
+          fbTitle.textContent = "🎉 TEPAT SEKALI! Gerbang Terbuka + Speed Boost!";
+          this.lastGateSuccess = true;
+        } else {
+          AudioEngine.playWrong();
+          fbBox.classList.add('bg-rose-50', 'border-rose-300');
+          fbTitle.className = "font-display font-bold text-base sm:text-lg mb-1 text-rose-800";
+          fbTitle.textContent = "💡 Belum Tepat! Pelajari Langkah Penyelesaiannya:";
+          this.lastGateSuccess = false;
+        }
+
+        fbExp.textContent = qObj.explanation;
+        document.getElementById('quizFooter').classList.remove('hidden');
+      },
+
+      resumeAfterQuiz() {
+        AudioEngine.playClick();
+        const modal = document.getElementById('modalQuiz');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        if (this.activeGate) {
+          this.activeGate.passed = true;
+        }
+
+        if (this.lastGateSuccess) {
+          this.player.boostTimer = 1.6;
+          AudioEngine.playBoost();
+          this.spawnDust(this.player.lane, this.player.dist, 12, "#FACC15");
+        } else {
+          // Gentle knockback before continuing
+          this.player.dist = Math.max(50, this.player.dist - 90);
+          this.player.stunTimer = 0.45;
+        }
+
+        this.state = 'playing';
+        this.lastTime = performance.now();
+      },
+
+      triggerLevelFinish() {
+        this.state = 'finished';
+        AudioEngine.playFinish();
+
+        // Spawn celebration confetti
+        const colors = ['#FF3E8A', '#FFD60A', '#06D6A0', '#38BDF8', '#A855F7'];
+        for (let i = 0; i < 90; i++) {
+          this.confetti.push({
+            x: Math.random() * this.width,
+            y: -Math.random() * this.height * 0.6,
+            vy: 110 + Math.random() * 140,
+            phase: Math.random() * 6,
+            rot: Math.random() * 6,
+            vrot: (Math.random() - 0.5) * 8,
+            color: colors[i % colors.length],
+            w: 8 + Math.random() * 6,
+            h: 5 + Math.random() * 5
+          });
+        }
+
+        let rank = 1;
+        this.bots.forEach(b => { if (b.dist > this.player.dist) rank++; });
+        const rankBonus = rank === 1 ? 500 : (rank === 2 ? 300 : 150);
+        this.score += rankBonus;
+        document.getElementById('hudScore').textContent = this.score;
+
+        const acc = this.quizTotalCount > 0
+          ? Math.round((this.quizCorrectCount / this.quizTotalCount) * 100)
+          : 100;
+
+        const lv = LEVELS_DATA[this.selectedLevel - 1];
+        document.getElementById('clearTitle').textContent =
+          rank === 1 ? "JUARA 1! LUAR BIASA!" : "GARIS FINIS TERCAPAI!";
+        document.getElementById('clearSubtitle').textContent =
+          `Level ${lv.id}: ${lv.name} (${lv.topic})`;
+        document.getElementById('clearRank').textContent = `Juara ${rank}`;
+        document.getElementById('clearScore').textContent = this.score;
+        document.getElementById('clearAccuracy').textContent = `${acc}%`;
+
+        const btnNext = document.getElementById('btnNextLevel');
+        if (this.selectedLevel < 5) {
+          btnNext.textContent = `Lanjut Level ${this.selectedLevel + 1} ➡️`;
+        } else {
+          btnNext.textContent = `Main Ulang Level 1 🔄`;
+        }
+
+        setTimeout(() => {
+          const modal = document.getElementById('modalLevelClear');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }, 700);
+      },
+
+      nextLevel() {
+        AudioEngine.playClick();
+        const modal = document.getElementById('modalLevelClear');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        const nextId = this.selectedLevel < 5 ? this.selectedLevel + 1 : 1;
+        this.startLevel(nextId);
+      },
+
+      /* =====================================================================
+         2.5D PERSPECTIVE TRACK & ENTITY RENDERER
+         ===================================================================== */
+      project(lane, dist, camDist) {
+        const relD = dist - camDist;
+        const horizonY = this.height * 0.24;
+        const groundY = this.height * 0.92;
+        const maxView = 920;
+
+        // Normalized depth t: 0 at camera bottom, 1 at horizon
+        const t = Math.max(-0.15, Math.min(1.05, relD / maxView));
+        const persp = 1 / (1 + t * 2.4);
+
+        const screenY = groundY - (groundY - horizonY) * (1 - persp) * 1.38;
+        const roadHalfW = Math.min(this.width * 0.44, 340) * persp;
+        const screenX = this.width / 2 + lane * roadHalfW;
+
+        return { x: screenX, y: screenY, scale: persp, halfW: roadHalfW, visible: relD > -70 && relD < maxView };
+      },
+
+      render() {
+        const ctx = this.ctx;
+        const lv = LEVELS_DATA[this.selectedLevel - 1];
+        const w = this.width;
+        const h = this.height;
+        const camDist = this.player.dist - 140;
+
+        // 1. Vibrant Sky Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+        skyGrad.addColorStop(0, lv.bgTop);
+        skyGrad.addColorStop(1, lv.bgBot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Decorative Fluffy Clouds & Distant Floating Islands
+        ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+        for (let i = 0; i < 5; i++) {
+          const cx = ((i * 260 - camDist * 0.04) % (w + 200) + (w + 200)) % (w + 200) - 100;
+          const cy = h * (0.09 + (i % 3) * 0.045);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+          ctx.arc(cx + 24, cy - 6, 34, 0, Math.PI * 2);
+          ctx.arc(cx + 52, cy, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Render 2.5D Track Segments (from far to near)
+        const segStep = 45;
+        const startSeg = Math.floor(camDist / segStep) * segStep;
+        const endSeg = startSeg + 950;
+
+        for (let d = endSeg; d >= startSeg; d -= segStep) {
+          const p1 = this.project(0, d, camDist);
+          const p2 = this.project(0, d + segStep, camDist);
+          if (!p1.visible && !p2.visible) continue;
+
+          const segIdx = Math.floor(d / segStep);
+          const isFinishZone = d >= lv.length - 45 && d <= lv.length + 45;
+
+          // Track Surface
+          ctx.fillStyle = isFinishZone
+            ? "#1E293B"
+            : (segIdx % 2 === 0 ? lv.trackMain : lv.trackAlt);
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x - p1.halfW, p1.y);
+          ctx.lineTo(p1.x + p1.halfW, p1.y);
+          ctx.lineTo(p2.x + p2.halfW, p2.y);
+          ctx.lineTo(p2.x - p2.halfW, p2.y);
+          ctx.closePath();
+          ctx.fill();
+
+          // Checkered Finish Line Pattern
+          if (isFinishZone) {
+            const cols = 8;
+            for (let c = 0; c < cols; c++) {
+              if ((c + segIdx) % 2 === 0) {
+                const l0 = -1 + (2 / cols) * c;
+                const l1 = l0 + (2 / cols);
+                const c1a = this.project(l0, d, camDist);
+                const c1b = this.project(l1, d, camDist);
+                const c2b = this.project(l1, d + segStep, camDist);
+                const c2a = this.project(l0, d + segStep, camDist);
+                ctx.fillStyle = "#FFFFFF";
+                ctx.beginPath();
+                ctx.moveTo(c1a.x, c1a.y);
+                ctx.lineTo(c1b.x, c1b.y);
+                ctx.lineTo(c2b.x, c2b.y);
+                ctx.lineTo(c2a.x, c2a.y);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+          }
+
+          // Track Guard Rails (3D Bumper Edges)
+          ctx.strokeStyle = segIdx % 2 === 0 ? lv.borderCol : "#FFFFFF";
+          ctx.lineWidth = Math.max(3, 9 * p1.scale);
+          ctx.beginPath();
+          ctx.moveTo(p1.x - p1.halfW, p1.y);
+          ctx.lineTo(p2.x - p2.halfW, p2.y);
+          ctx.moveTo(p1.x + p1.halfW, p1.y);
+          ctx.lineTo(p2.x + p2.halfW, p2.y);
+          ctx.stroke();
+
+          // Subtle Lane Dividers
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+          ctx.lineWidth = Math.max(1, 2.5 * p1.scale);
+          [-0.33, 0.33].forEach(laneLine => {
+            const l1 = this.project(laneLine, d, camDist);
+            const l2 = this.project(laneLine, d + segStep * 0.6, camDist);
+            ctx.beginPath();
+            ctx.moveTo(l1.x, l1.y);
+            ctx.lineTo(l2.x, l2.y);
+            ctx.stroke();
+          });
+        }
+
+        // 3. Render Golden Speed Boost Pads
+        this.boostPads.forEach(bp => {
+          const pr = this.project(bp.lane, bp.dist, camDist);
+          if (!pr.visible) return;
+          ctx.save();
+          ctx.translate(pr.x, pr.y);
+          ctx.scale(pr.scale, pr.scale * 0.55);
+          ctx.fillStyle = "#FACC15";
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(-28, -22, 56, 44, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          // Chevron arrows
+          ctx.strokeStyle = "#B45309";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(-12, 6); ctx.lineTo(0, -8); ctx.lineTo(12, 6);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 4. Collect all 3D depth-sorted drawable items (Obstacles, Gates, Runners)
+        const drawQueue = [];
+
+        // Obstacles
+        this.obstacles.forEach(ob => {
+          const pr = this.project(ob.lane, ob.dist, camDist);
+          if (pr.visible) {
+            drawQueue.push({ dist: ob.dist, draw: () => this.drawObstacle(ctx, ob, pr) });
+          }
+        });
+
+        // Checkpoint Quiz Gates
+        this.gates.forEach(gate => {
+          const pr = this.project(0, gate.dist, camDist);
+          if (pr.visible) {
+            drawQueue.push({ dist: gate.dist, draw: () => this.drawQuizGate(ctx, gate, pr) });
+          }
+        });
+
+        // Finish Banner Arch
+        const finPr = this.project(0, lv.length, camDist);
+        if (finPr.visible) {
+          drawQueue.push({ dist: lv.length, draw: () => this.drawFinishArch(ctx, finPr) });
+        }
+
+        // Runners (Player + Bots)
+        const runners = [this.player, ...this.bots];
+        runners.forEach(r => {
+          const pr = this.project(r.lane, r.dist, camDist);
+          if (pr.visible) {
+            drawQueue.push({
+              dist: r.dist,
+              draw: () => CharacterArtist.draw(
+                ctx, r.type, pr.x, pr.y, r.z * pr.scale, pr.scale * 1.15,
+                r.runPhase, r.z > 2, r.stunTimer > 0, r.name
+              )
+            });
+          }
+        });
+
+        // Sort Painter's Algorithm (farther objects drawn first)
+        drawQueue.sort((a, b) => b.dist - a.dist);
+        drawQueue.forEach(item => item.draw());
+
+        // 5. Render Dust & Sparkle Particles
+        this.particles.forEach(pt => {
+          const pr = this.project(pt.lane, pt.dist, camDist);
+          if (!pr.visible) return;
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pr.x, pr.y - pt.z * pr.scale, pt.size * pr.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 6. Render Victory Confetti
+        this.confetti.forEach(cf => {
+          ctx.save();
+          ctx.translate(cf.x, cf.y);
+          ctx.rotate(cf.rot);
+          ctx.fillStyle = cf.color;
+          ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+          ctx.restore();
+        });
+      },
+
+      drawObstacle(ctx, ob, pr) {
+        ctx.save();
+        ctx.translate(pr.x, pr.y);
+        const s = pr.scale;
+
+        if (ob.kind === 'bumper') {
+          // Drop shadow
+          ctx.fillStyle = "rgba(0,0,0,0.28)";
+          ctx.beginPath();
+          ctx.ellipse(0, 4 * s, 26 * s, 10 * s, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bouncy Pink/Yellow Cylinder Bumper
+          const grad = ctx.createRadialGradient(-8 * s, -22 * s, 4 * s, 0, -16 * s, 28 * s);
+          grad.addColorStop(0, "#FF85B3");
+          grad.addColorStop(1, "#E11D48");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, -16 * s, 24 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = 4 * s;
+          ctx.stroke();
+
+          // Star emblem on bumper
+          ctx.fillStyle = "#FEF08A";
+          ctx.beginPath();
+          ctx.arc(0, -16 * s, 8 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else if (ob.kind === 'block') {
+          const bw = ob.width * pr.halfW;
+          const bh = 30 * s;
+          ctx.fillStyle = "rgba(0,0,0,0.25)";
+          ctx.fillRect(-bw, -4 * s, bw * 2, 10 * s);
+
+          ctx.fillStyle = "#F97316";
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 3 * s;
+          ctx.beginPath();
+          ctx.roundRect(-bw, -bh, bw * 2, bh, 8 * s);
+          ctx.fill();
+          ctx.stroke();
+
+        } else if (ob.kind === 'sweeper') {
+          // Center Pivot Pillar
+          ctx.fillStyle = "#475569";
+          ctx.beginPath();
+          ctx.roundRect(-10 * s, -36 * s, 20 * s, 36 * s, 6 * s);
+          ctx.fill();
+
+          // Rotating Sweeper Arm
+          const armEndX = Math.cos(ob.angle) * ob.length * pr.halfW;
+          ctx.strokeStyle = "#EF4444";
+          ctx.lineWidth = 12 * s;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(0, -16 * s);
+          ctx.lineTo(armEndX, -16 * s);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#FEF08A";
+          ctx.lineWidth = 4 * s;
+          ctx.beginPath();
+          ctx.moveTo(0, -16 * s);
+          ctx.lineTo(armEndX, -16 * s);
+          ctx.stroke();
+        }
+        ctx.restore();
+      },
+
+      drawQuizGate(ctx, gate, pr) {
+        const s = pr.scale;
+        const hw = pr.halfW;
+        const archH = 105 * s;
+
+        ctx.save();
+        // Left & Right Pillars
+        ctx.fillStyle = gate.passed ? "#10B981" : "#7C3AED";
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3 * s;
+
+        ctx.beginPath();
+        ctx.roundRect(pr.x - hw - 8 * s, pr.y - archH, 16 * s, archH, 6 * s);
+        ctx.roundRect(pr.x + hw - 8 * s, pr.y - archH, 16 * s, archH, 6 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Banner
+        ctx.fillStyle = gate.passed ? "#059669" : "#DB2777";
+        ctx.beginPath();
+        ctx.roundRect(pr.x - hw - 10 * s, pr.y - archH - 22 * s, (hw + 10 * s) * 2, 28 * s, 10 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Translucent Energy Curtain if not yet passed
+        if (!gate.passed) {
+          const alpha = 0.25 + Math.sin(gate.pulse) * 0.1;
+          ctx.fillStyle = `rgba(236, 72, 153, ${alpha})`;
+          ctx.fillRect(pr.x - hw, pr.y - archH + 6 * s, hw * 2, archH - 6 * s);
+        }
+
+        // Gate Text
+        if (s > 0.35) {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = `700 ${Math.round(15 * s)}px 'Fredoka', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(
+            gate.passed ? `✅ GERBANG ${gate.index} TERBUKA` : `❓ KUIS PELUANG #${gate.index}`,
+            pr.x,
+            pr.y - archH - 3 * s
+          );
+        }
+        ctx.restore();
+      },
+
+      drawFinishArch(ctx, pr) {
+        const s = pr.scale;
+        const hw = pr.halfW;
+        const archH = 125 * s;
+        ctx.save();
+        ctx.fillStyle = "#FACC15";
+        ctx.strokeStyle = "#1E293B";
+        ctx.lineWidth = 3 * s;
+
+        ctx.beginPath();
+        ctx.roundRect(pr.x - hw - 10 * s, pr.y - archH, 20 * s, archH, 8 * s);
+        ctx.roundRect(pr.x + hw - 10 * s, pr.y - archH, 20 * s, archH, 8 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1E293B";
+        ctx.beginPath();
+        ctx.roundRect(pr.x - hw - 12 * s, pr.y - archH - 28 * s, (hw + 12 * s) * 2, 34 * s, 12 * s);
+        ctx.fill();
+        ctx.strokeStyle = "#FACC15";
+        ctx.stroke();
+
+        if (s > 0.32) {
+          ctx.fillStyle = "#FACC15";
+          ctx.font = `700 ${Math.round(18 * s)}px 'Fredoka', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText("🏁 GARIS FINIS 🏁", pr.x, pr.y - archH - 5 * s);
+        }
+        ctx.restore();
+      }
+    };
+
+    // Initialize Game Engine on Window Load
+    window.onload = function () {
+      Game.init();
+      UI.selectCharacter('girl');
+    };
+  </script>
+</body>
+</html>
